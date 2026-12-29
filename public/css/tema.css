@@ -1,0 +1,27 @@
+/* Tema da seção: --bloco pinta o fundo, --enfase o <em> dos títulos e --botao o botão primário. */
+
+[data-tema='vermelho'] {
+  --bloco: var(--laranja);
+  --enfase: var(--papel);
+}
+
+[data-tema='escuro'] {
+  --bloco: var(--tinta);
+  --enfase: var(--amarelo);
+  --botao: var(--papel);
+  --botao-texto: var(--tinta);
+  color: var(--papel);
+}
+
+[data-tema='azul'] {
+  --bloco: var(--azul);
+  --enfase: var(--papel);
+}
+
+[data-tema='amarelo'] {
+  --bloco: var(--amarelo);
+}
+
+[data-tema='lima'] {
+  --bloco: var(--lima);
+}

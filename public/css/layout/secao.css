@@ -1,0 +1,66 @@
+/* Seções e posicionamento. As medidas vêm do Figma em --x, --y, --w e --h. */
+
+.l-secao {
+  position: relative;
+  height: calc(var(--alt) * 1px);
+}
+
+.l-secao__fundo {
+  position: absolute;
+  inset: 0 -1500px;
+  background: var(--bloco, var(--creme));
+}
+
+.l-coord {
+  position: absolute;
+  left: calc(var(--x) * 1px);
+  top: calc(var(--y) * 1px);
+  width: calc(var(--w) * 1px);
+  height: calc(var(--h) * 1px);
+  z-index: 2;
+}
+
+.arte {
+  height: auto;
+  user-select: none;
+}
+
+.arte:where(.sprite) {
+  height: calc(var(--h) * 1px);
+}
+
+/* Tela estreita */
+.is-estreito .l-secao {
+  height: auto;
+  padding: 104px 18px 60px;
+}
+
+.is-estreito .l-secao__corpo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.is-estreito .l-coord {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+}
+
+.is-estreito .arte:where(.sprite) {
+  width: min(var(--w) * 1px, 100%);
+  height: auto;
+  aspect-ratio: var(--w) / var(--h);
+}
+
+.is-estreito .l-secao--trilha-esquerda {
+  padding-left: 66px;
+}
+
+.is-estreito .l-secao--trilha-direita {
+  padding-right: 66px;
+}

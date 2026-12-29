@@ -1,0 +1,26 @@
+:root {
+  color-scheme: light;
+
+  /* Cores */
+  --tinta: #181612;
+  --creme: #f1eae1;
+  --papel: #faf7f2;
+  --laranja: #ff481f;
+  --amarelo: #ffba12;
+  --lima: #c9c92b;
+  --azul: #3ea9f5;
+  --rosa: #ff83b6;
+  --areia: #e5dbcd;
+  --cinza: #5e5a52;
+  --luz: #fff3c9;
+
+  /* Fontes */
+  --display: 'Pavlov Display', Anton, Impact, sans-serif;
+  --numero: Anton, Impact, 'Arial Narrow', sans-serif;
+  --texto: Switzer, 'Helvetica Neue', Arial, sans-serif;
+  --mao: Mao, cursive;
+
+  /* Curvas de animação */
+  --mola: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --sai: cubic-bezier(0.16, 1, 0.3, 1);
+}

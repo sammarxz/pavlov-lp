@@ -1,0 +1,40 @@
+/* Pavlov Display é a Gasoek One (OFL) condensada. */
+
+@font-face {
+  font-family: 'Pavlov Display';
+  src: url('../../fonts/pavlov-display.woff2') format('woff2');
+  font-display: swap;
+  size-adjust: 93%;
+}
+
+@font-face {
+  font-family: Anton;
+  src: url('../../fonts/anton.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Switzer;
+  src:
+    local('PP Neue Montreal Regular'),
+    local('PPNeueMontreal-Regular'),
+    url('../../fonts/switzer-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Switzer;
+  src:
+    local('PP Neue Montreal Semibold'),
+    local('PPNeueMontreal-Semibold'),
+    url('../../fonts/switzer-600.woff2') format('woff2');
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Mao;
+  src: url('../../fonts/covered-by-your-grace.woff2') format('woff2');
+  font-display: swap;
+}

@@ -1,0 +1,32 @@
+.u-so-leitor {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.u-forte {
+  font-weight: 700;
+}
+
+.u-centro {
+  text-align: center;
+}
+
+.is-estreito .u-centro {
+  text-align: left;
+}
+
+.u-so-estreito {
+  display: none;
+}
+
+.is-estreito .u-so-estreito {
+  display: inline-block;
+}
+
+.is-estreito .u-so-largo {
+  display: none;
+}

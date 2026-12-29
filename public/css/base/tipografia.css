@@ -1,0 +1,221 @@
+/* Títulos e textos. O número do modificador é o tamanho no desenho de 1440 px. */
+
+.titulo,
+.titulo-marca {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.006em;
+}
+
+.titulo em {
+  font-style: normal;
+  color: var(--enfase, var(--laranja));
+}
+
+.titulo--184 {
+  font-size: 184px;
+  line-height: 1;
+}
+.titulo--112 {
+  font-size: 112px;
+  line-height: 1.12;
+}
+.titulo--95 {
+  font-size: 95px;
+  line-height: 1.02;
+}
+.titulo--94 {
+  font-size: 93.6px;
+  line-height: 1.02;
+}
+.titulo--92 {
+  font-size: 92px;
+  line-height: 1.2;
+}
+.titulo--90 {
+  font-size: 90px;
+  line-height: 1.04;
+}
+.titulo--88 {
+  font-size: 88px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.titulo--86 {
+  font-size: 86.4px;
+  line-height: 1.05;
+}
+.titulo--78 {
+  font-size: 78px;
+  line-height: 1.03;
+}
+.titulo--66 {
+  font-size: 66px;
+  line-height: 1.03;
+}
+.titulo--62 {
+  font-size: 62px;
+  line-height: 1.03;
+}
+.titulo--57 {
+  font-size: 56.9px;
+  line-height: 1.04;
+}
+.titulo--48 {
+  font-size: 48px;
+  line-height: 1.06;
+}
+.titulo--44 {
+  font-size: 44px;
+  line-height: 1.1;
+}
+.titulo--40 {
+  font-size: 39.6px;
+  line-height: 1.1;
+}
+.titulo--34 {
+  font-size: 34px;
+  line-height: 1.14;
+}
+.titulo--33 {
+  font-size: 33px;
+  line-height: 1.14;
+}
+.titulo--30 {
+  font-size: 30px;
+  line-height: 1.5;
+}
+.titulo--29 {
+  font-size: 29px;
+  line-height: 1.1;
+}
+
+.texto--24 {
+  font-size: 24px;
+}
+.texto--22 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+.texto--21 {
+  font-size: 20.5px;
+  line-height: 1.5;
+}
+.texto--20 {
+  font-size: 20px;
+  line-height: 1.48;
+}
+.texto--19 {
+  font-size: 18.5px;
+  line-height: 1.46;
+}
+.texto--18 {
+  font-size: 17.5px;
+  line-height: 1.46;
+}
+.texto--16 {
+  font-size: 16px;
+}
+
+.legenda {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Anotação à mão, dentro de SVG */
+.nota-mao {
+  font: 400 32px var(--mao);
+  fill: var(--tinta);
+  text-anchor: middle;
+}
+
+.titulo-marca {
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.titulo-marca--creme {
+  color: var(--creme);
+}
+
+.titulo-marca__linha {
+  display: block;
+  line-height: 1;
+}
+
+.titulo-marca__linha--1 {
+  font-size: 132.3px;
+  margin-top: 33px;
+  margin-left: -2px;
+}
+
+.titulo-marca__linha--2 {
+  font-size: 173.2px;
+  margin-top: -9px;
+}
+
+.titulo-marca__ponto {
+  display: inline-block;
+  width: 0.17em;
+  height: 0.165em;
+  background: var(--laranja);
+  margin-left: 0.05em;
+}
+
+/* Tela estreita */
+.is-estreito .titulo--184 {
+  font-size: 132px;
+  line-height: 1.05;
+}
+.is-estreito :is(.titulo--112, .titulo--88) {
+  font-size: 62px;
+}
+.is-estreito :is(.titulo--95, .titulo--94, .titulo--92, .titulo--90, .titulo--86) {
+  font-size: 49px;
+  line-height: 1.1;
+}
+.is-estreito :is(.titulo--78, .titulo--66) {
+  font-size: 45px;
+}
+.is-estreito .titulo--62 {
+  font-size: 40px;
+}
+.is-estreito .titulo--57 {
+  font-size: 44px;
+}
+.is-estreito .titulo--48 {
+  font-size: 34px;
+}
+.is-estreito .titulo--44 {
+  font-size: 32px;
+}
+.is-estreito .titulo--40 {
+  font-size: 33px;
+}
+.is-estreito .titulo--34 {
+  font-size: 29px;
+}
+.is-estreito .titulo--33 {
+  font-size: 27px;
+}
+.is-estreito :is(.titulo--30, .titulo--29) {
+  font-size: 26px;
+}
+
+.is-estreito .texto {
+  font-size: 16.5px;
+  line-height: 1.46;
+}
+.is-estreito .texto--24 {
+  font-size: 20px;
+}
+.is-estreito .legenda {
+  font-size: 13.5px;
+}
+
+.is-estreito .titulo-marca {
+  zoom: 0.455;
+  width: 866px;
+  max-width: none;
+}

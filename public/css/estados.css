@@ -1,0 +1,22 @@
+/* Estados que valem para qualquer bloco. Os que pertencem a um bloco só ficam no arquivo dele. */
+
+/* Enquanto o motor mede a página, nada pode estar deslocado por animação */
+.is-medindo * {
+  transform: none !important;
+  translate: none !important;
+  animation: none !important;
+}
+
+/* Seção fora da tela */
+.is-longe * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

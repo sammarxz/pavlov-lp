@@ -1,0 +1,47 @@
+/* Ordem SMACSS: base, layout, módulos, seções, tema e estados. */
+@import './base/fontes.css';
+@import './base/tokens.css';
+@import './base/reset.css';
+@import './base/tipografia.css';
+@import './base/utilitarios.css';
+@import './base/animacoes.css';
+
+@import './layout/palco.css';
+@import './layout/secao.css';
+
+@import './modulos/sprite.css';
+@import './modulos/botao.css';
+@import './modulos/link.css';
+@import './modulos/controle.css';
+@import './modulos/nuvem.css';
+@import './modulos/dado.css';
+@import './modulos/trilha.css';
+@import './modulos/peao.css';
+@import './modulos/menu.css';
+@import './modulos/painel-som.css';
+@import './modulos/voo.css';
+@import './modulos/modal.css';
+@import './modulos/simulador.css';
+
+@import './secoes/hero.css';
+@import './secoes/resultados.css';
+@import './secoes/prioridade.css';
+@import './secoes/metodo.css';
+@import './secoes/etapas.css';
+@import './secoes/zero.css';
+@import './secoes/whats.css';
+@import './secoes/ativacao.css';
+@import './secoes/anual.css';
+@import './secoes/calculadora.css';
+@import './secoes/mrr.css';
+@import './secoes/looe.css';
+@import './secoes/depoimentos.css';
+@import './secoes/oficina.css';
+@import './secoes/equipe.css';
+@import './secoes/dias.css';
+@import './secoes/diagnostico.css';
+@import './secoes/perguntas.css';
+@import './secoes/rodape.css';
+
+@import './tema.css';
+@import './estados.css';

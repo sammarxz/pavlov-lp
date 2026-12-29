@@ -1,0 +1,29 @@
+/* Animações usadas por mais de um bloco. */
+
+.anima-entrada {
+  animation: entra 0.45s var(--sai);
+}
+
+@keyframes pisou {
+  25% {
+    translate: 0 7px;
+    scale: 1.04 0.94;
+  }
+  60% {
+    translate: 0 -9px;
+    rotate: -1.5deg;
+  }
+}
+
+@keyframes chora {
+  50% {
+    transform: rotate(-4deg) translateY(-4px);
+  }
+}
+
+@keyframes entra {
+  from {
+    transform: translateX(36px);
+    opacity: 0;
+  }
+}
