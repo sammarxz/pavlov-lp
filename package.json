@@ -1,0 +1,12 @@
+{
+  "name": "pavlov",
+  "version": "1.0.0",
+  "description": "Landing page da Pavlov",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve public",
+    "format": "npx --yes prettier@3 --write public",
+    "deploy": "npx --yes surge public"
+  }
+}

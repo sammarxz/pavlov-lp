@@ -1,0 +1,13 @@
+# Segredos
+.env
+.env.*
+
+# Dependências e temporários
+node_modules/
+*.log
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
