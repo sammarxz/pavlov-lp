@@ -1,0 +1,90 @@
+/* Os primeiros 90 dias. */
+
+.terra {
+  margin-inline: -1500px;
+  width: 4440px;
+  background: var(--lima);
+  z-index: 0;
+}
+
+.terra__grama {
+  position: absolute;
+  bottom: calc(100% - 25px);
+  left: 0;
+  width: 4440px;
+  height: 33px;
+}
+
+.jardim__peca {
+  position: absolute;
+  left: calc(var(--x) * 1px);
+  top: calc(var(--y) * 1px);
+  width: calc(var(--w) * 1px);
+}
+
+.jardim__planta {
+  transform-origin: 54% 99%;
+}
+
+.jardim__cachorro {
+  z-index: 2;
+}
+
+.passo__numero {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 36px;
+  border-radius: 99px;
+  background: #1816121f;
+  font: 600 16px/1 var(--texto);
+  margin-bottom: 12px;
+  transition:
+    background 0.3s,
+    scale 0.5s var(--mola);
+}
+
+.passo.is-visivel .passo__numero {
+  background: var(--papel);
+  scale: 1.06;
+}
+
+.passo__texto {
+  font-size: 16px;
+  line-height: 1.48;
+  margin-top: 12px;
+}
+
+/* Tela estreita */
+.is-estreito .terra {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto;
+  height: calc(100% - var(--ty, 600px));
+  max-width: none;
+  width: 4440px;
+}
+
+.is-estreito .jardim {
+  zoom: 0.4;
+  width: 880px;
+  height: 392px;
+  max-width: none;
+  margin: 16px 0 0;
+}
+
+.is-estreito .passos {
+  display: grid;
+  gap: 26px;
+  margin-top: 22px;
+}
+
+.is-estreito .dias__resumo {
+  margin-top: 14px;
+}
+
+.is-estreito .passo__numero {
+  margin-bottom: 8px;
+}

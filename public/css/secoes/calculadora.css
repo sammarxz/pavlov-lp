@@ -1,0 +1,105 @@
+/* 06 Receita recorrente: calculadora e balde. */
+
+.receita__painel {
+  background: var(--papel);
+  border-radius: 42px;
+  padding: 36px 40px 40px;
+}
+
+.receita__campo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  height: 82.6px;
+  align-content: start;
+}
+
+.receita__rotulo {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.receita__valor {
+  font: 400 27px/1.1 var(--numero);
+}
+
+.receita__controle {
+  grid-column: 1/-1;
+  margin-top: -4px;
+}
+
+.receita__legenda {
+  font-size: 16px;
+  margin-top: 2px;
+}
+
+.receita__total {
+  font-family: var(--numero);
+  font-size: 76px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.balde {
+  transform-origin: 50% 95%;
+}
+
+.balde .sprite {
+  transition: opacity 0.25s;
+}
+
+.balde__fio {
+  transform-origin: 29% 62.5%;
+}
+
+.balde .is-seco {
+  opacity: 0;
+}
+
+.balde__gotas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.balde__curativo {
+  position: absolute;
+  left: calc(var(--bx) * 1px);
+  top: calc(var(--by) * 1px);
+  width: 77px;
+  rotate: calc(var(--br) * 1deg);
+  transition: scale 0.4s var(--mola);
+}
+
+.balde__curativo.is-fora {
+  scale: 0;
+}
+
+.receita__ajuste {
+  margin-top: 30px;
+}
+
+/* Tela estreita */
+.is-estreito .receita__painel {
+  width: 100%;
+  padding: 26px 22px 30px;
+  border-radius: 32px;
+}
+
+.is-estreito .receita__total {
+  font-size: 58px;
+}
+
+.is-estreito .balde {
+  zoom: 0.58;
+  width: 550.9px;
+  height: 642.2px;
+  max-width: none;
+  order: -1;
+  align-self: center;
+}
+
+.is-estreito .receita__titulo {
+  order: -2;
+}

@@ -1,0 +1,146 @@
+/* Abertura. */
+
+.hero__cena {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__cena > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Um cachorro por vez: o desenho parado ou, durante o toque, a folha de quadros */
+.hero__toque {
+  opacity: 0;
+  will-change: opacity;
+}
+
+.is-tocando > .hero__toque {
+  opacity: 1;
+}
+
+.is-tocando > .hero__cachorro {
+  visibility: hidden;
+}
+
+.hero__pupilas {
+  transition: transform 0.18s ease-out;
+}
+
+.hero__letras {
+  position: absolute;
+  left: 0;
+  overflow: visible;
+}
+
+.hero__etiqueta {
+  position: absolute;
+  padding: 0 22px;
+  height: 33px;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  background: var(--c);
+  color: var(--tinta);
+  font: 600 14px/1 var(--texto);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  rotate: calc(var(--g) - 30deg);
+  scale: 0;
+  transition:
+    scale 0.55s var(--mola),
+    rotate 0.55s var(--mola);
+}
+
+.hero__etiqueta.is-visivel {
+  scale: 1;
+  rotate: var(--g);
+}
+
+.hero__apoio {
+  font-size: 24px;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  color: var(--papel);
+}
+
+.hero__apoio b {
+  font-weight: 600;
+}
+
+.hero__acoes {
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+
+.hero__sino {
+  border-radius: 120px;
+}
+
+.hero {
+  isolation: isolate;
+}
+
+.hero > .l-secao__fundo {
+  bottom: -120px;
+}
+
+/* Tela estreita */
+.is-estreito .hero {
+  padding: 112px 20px 0;
+  height: calc(var(--vh, 840) * 1px + 30px);
+  min-height: 800px;
+}
+
+.is-estreito .hero__titulo {
+  zoom: 0.505;
+  width: 770px;
+  height: 350px;
+  max-width: none;
+}
+
+.is-estreito .hero__etiqueta {
+  height: 46px;
+  font-size: 21px;
+  padding: 0 28px;
+}
+
+.is-estreito .hero__apoio {
+  font-size: 18px;
+  max-width: 350px;
+}
+
+.is-estreito .hero__acoes {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.is-estreito .hero__acoes .btn {
+  height: 50px;
+  font-size: 16px;
+  padding: 0 20px;
+}
+
+.is-estreito .hero__cena {
+  position: absolute;
+  left: -326px;
+  bottom: -62px;
+  top: auto;
+  width: 816px;
+  height: 579px;
+  max-width: none;
+}
+
+.is-estreito .hero__sino {
+  position: absolute;
+  left: 130px;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: 400px;
+}

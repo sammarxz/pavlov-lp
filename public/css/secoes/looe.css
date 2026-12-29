@@ -1,0 +1,52 @@
+/* 07 Pesquisa de produto: a corrida. */
+
+.pista__chao {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  border-radius: 99px;
+  background:
+    linear-gradient(90deg, var(--papel) calc(100% - 100px), transparent 0),
+    conic-gradient(
+        var(--tinta) 25%,
+        var(--papel) 0 50%,
+        var(--tinta) 0 75%,
+        var(--papel) 0
+      )
+      0 0/22px 22px;
+}
+
+.pista__carrinho,
+.pista__caixa {
+  position: absolute;
+  bottom: 18px;
+}
+
+.pista__carrinho {
+  width: 269px;
+  left: 0;
+}
+
+.pista__caixa {
+  width: 354px;
+  left: 461px;
+}
+
+/* Tela estreita */
+.is-estreito .pista {
+  zoom: 0.5;
+  width: 692px;
+  height: 330px;
+  max-width: none;
+}
+
+.is-estreito .pista__carrinho {
+  width: 240px;
+}
+
+.is-estreito .pista__caixa {
+  width: 300px;
+  left: 372px;
+}

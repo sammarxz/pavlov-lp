@@ -1,0 +1,163 @@
+/* 08 De founder pra founder. */
+
+.frota {
+  z-index: 0;
+  margin-inline: -1500px;
+  width: 4440px;
+}
+
+.frota__fila {
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  display: flex;
+  gap: 34px;
+  will-change: transform;
+}
+
+.frota__carro {
+  width: 290px;
+}
+
+.assinatura {
+  display: flex;
+  gap: 9px;
+  font-size: 16px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.assinatura__foto {
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  background: var(--rosa);
+}
+
+.assinatura__nome {
+  padding-top: 4px;
+}
+
+.chaveiro::before {
+  content: '';
+  position: absolute;
+  inset: -8px 0 auto;
+  height: 8px;
+  border-radius: 9px;
+  background: var(--tinta);
+}
+
+.chaveiro {
+  border-radius: 5px;
+}
+
+.chave {
+  position: absolute;
+  top: 0;
+  left: calc(var(--n) * 103px);
+  width: 94px;
+  transform-origin: 35% 0;
+  transition: rotate 0.5s var(--mola);
+}
+
+.chave__desenho {
+  width: 100%;
+}
+
+.chave__nome {
+  position: absolute;
+  left: 46px;
+  top: 36px;
+  font: 400 10.4px/1.05 var(--display);
+  text-transform: uppercase;
+  rotate: -31deg;
+}
+
+.chave:hover {
+  rotate: -10deg;
+}
+
+.chave.is-balancando {
+  animation: balanca 0.9s ease-out;
+}
+
+.carrinho {
+  z-index: 3;
+  transform-origin: 50% 98%;
+  animation: vruum 0.3s steps(2) infinite;
+}
+
+.carrinho__desenho {
+  display: block;
+  width: 100%;
+}
+
+/* As calotas são desenhadas por cima da imagem para poder girar */
+.carrinho__roda {
+  position: absolute;
+  top: 83.8%;
+  width: 19.4px;
+  height: 19.4px;
+  margin: -9.7px 0 0 -9.7px;
+  border-radius: 50%;
+  border: 1.4px solid var(--tinta);
+  background: #f8f0dc;
+}
+
+.carrinho__roda--tras {
+  left: 23.2%;
+}
+
+.carrinho__roda--frente {
+  left: 76%;
+}
+
+.carrinho__roda::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 1.6px;
+  width: 2.8px;
+  height: 7px;
+  margin-left: -1.4px;
+  border-radius: 2px;
+  background: var(--tinta);
+}
+
+@keyframes balanca {
+  20% {
+    rotate: -20deg;
+  }
+  45% {
+    rotate: 14deg;
+  }
+  70% {
+    rotate: -7deg;
+  }
+}
+
+@keyframes vruum {
+  50% {
+    translate: 0 -1.5px;
+  }
+}
+
+/* Tela estreita */
+.is-estreito .frota {
+  zoom: 0.62;
+  height: 236px;
+  margin: 20px 0 0 -1500px;
+  order: 9;
+  width: 100%;
+}
+
+.is-estreito .assinatura + .link {
+  margin-top: -4px;
+}
+
+.is-estreito .chaveiro {
+  zoom: 0.84;
+  width: 403px;
+  height: 120px;
+  max-width: none;
+}

@@ -1,0 +1,265 @@
+/* 01 Prioridade: o cachorro entre dois potes. */
+
+.duelo__caminhada {
+  visibility: hidden;
+}
+
+/* Andando, só o sprite da caminhada aparece */
+.duelo__cao.is-andando > .duelo__caminhada {
+  visibility: visible;
+}
+
+.duelo__valor {
+  position: absolute;
+  text-align: center;
+  font-size: 17px;
+}
+
+.duelo__receita {
+  display: block;
+  font: 400 47px/1.05 var(--numero);
+  white-space: nowrap;
+}
+
+.duelo__valor--a {
+  left: 32px;
+  top: 5px;
+  width: 210px;
+}
+
+.duelo__valor--b {
+  left: 718px;
+  top: 66px;
+  width: 210px;
+}
+
+.pote {
+  position: absolute;
+  transform-origin: 50% 100%;
+}
+
+.pote__tigela {
+  width: 100%;
+}
+
+.pote__nome {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 400 26px/1 var(--display);
+  text-transform: uppercase;
+}
+
+.pote--a {
+  left: 12px;
+  top: 97px;
+  width: 274px;
+  height: 203px;
+}
+
+.pote--a .pote__nome {
+  bottom: 39px;
+}
+
+.pote--b {
+  left: 739px;
+  top: 161px;
+  width: 168px;
+  height: 128px;
+}
+
+.pote--b .pote__nome {
+  font-size: 19px;
+  bottom: 23px;
+}
+
+.pote.is-comendo {
+  animation: pisou 0.6s var(--mola);
+}
+
+.duelo__cao {
+  position: absolute;
+  left: 515px;
+  top: 27.4px;
+  width: 216px;
+  z-index: 3;
+  transform-origin: 50% 95%;
+}
+
+.regua {
+  position: absolute;
+  left: 0;
+  top: 284px;
+  width: 949px;
+  height: 60px;
+  display: flex;
+  gap: 4px;
+  font: 400 21px/1 var(--numero);
+  text-transform: uppercase;
+}
+
+.regua__casa {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  flex: none;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.regua__semana {
+  width: 33px;
+  background: #18161216;
+  color: #5e5a52;
+}
+
+.regua__semana.is-andada {
+  background: var(--amarelo);
+  color: var(--tinta);
+}
+
+.regua__time {
+  width: 126px;
+  background: var(--lima);
+  font-size: 25px;
+}
+
+.regua__semana--b {
+  background: var(--laranja);
+  color: var(--tinta);
+}
+
+.duelo__legenda {
+  position: absolute;
+  left: 200px;
+  right: 200px;
+  top: 361px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.seta-resposta__traco {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sineta {
+  transform-origin: 50% 100%;
+  rotate: -1.3deg;
+}
+
+.sineta__desenho {
+  width: 100%;
+}
+
+.sineta:active {
+  transform: scale(1.03, 0.92);
+}
+
+.prioridade__resposta {
+  color: var(--laranja);
+}
+
+.regua__prazo {
+  flex: 1;
+  font-size: 28px;
+}
+
+.regua__prazo--a {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.regua__prazo--b {
+  background: var(--laranja);
+}
+
+.duelo__cao.is-andando > :not(.duelo__caminhada) {
+  visibility: hidden;
+}
+
+/* Tela estreita */
+.is-estreito .duelo {
+  zoom: 0.494;
+  width: 700px;
+  height: 400px;
+  max-width: none;
+  margin: 10px 0;
+}
+
+.is-estreito .duelo__valor {
+  font-size: 27px;
+  width: 240px;
+}
+
+.is-estreito .duelo__receita {
+  font-size: 54px;
+}
+
+.is-estreito .duelo__valor--a {
+  left: 0;
+  top: 0;
+}
+
+.is-estreito .duelo__valor--b {
+  left: auto;
+  right: 0;
+  top: 36px;
+}
+
+.is-estreito .pote--a {
+  width: 200px;
+  height: 148px;
+  top: 152px;
+}
+
+.is-estreito .pote--a .pote__nome {
+  font-size: 21px;
+  bottom: 27px;
+}
+
+.is-estreito .pote--b {
+  left: 548px;
+  width: 146px;
+  height: 111px;
+  top: 178px;
+}
+
+.is-estreito .pote--b .pote__nome {
+  font-size: 18px;
+  bottom: 19px;
+}
+
+.is-estreito .duelo__cao {
+  width: 160px;
+  top: 98px;
+}
+
+.is-estreito .regua {
+  width: 700px;
+}
+
+.is-estreito .regua__semana {
+  font-size: 22px;
+}
+
+.is-estreito .duelo__legenda {
+  left: 0;
+  right: 0;
+  font-size: 29px;
+  top: 366px;
+}
+
+.is-estreito .prioridade__resposta {
+  min-height: 50px;
+}
+
+.is-estreito .prioridade__troca {
+  white-space: normal;
+  text-align: left;
+}

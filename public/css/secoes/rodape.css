@@ -1,0 +1,121 @@
+/* Rodapé. */
+
+.rodape__sino {
+  transform-origin: 50% 0;
+  z-index: 3;
+}
+
+.rodape__sino-alvo {
+  z-index: 4;
+  border-radius: 50%;
+}
+
+.rodape__cachorro {
+  transform-origin: 50% 88%;
+  animation: respira 3.6s ease-in-out infinite;
+  z-index: 3;
+}
+
+.rodape__cachorro.is-acordado {
+  animation: pula 0.7s var(--mola);
+}
+
+.rodape__logo .logo {
+  width: 146px;
+  height: 41px;
+  color: var(--papel);
+}
+
+.rodape__nav {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  font: 600 17px/1 var(--texto);
+  color: var(--tinta);
+  letter-spacing: -0.02em;
+}
+
+.rodape__link {
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: var(--papel);
+  text-decoration: none;
+  transition:
+    background 0.25s,
+    translate 0.3s var(--mola);
+}
+
+.rodape__link:last-child {
+  background: var(--amarelo);
+}
+
+.rodape__link:hover {
+  background: var(--azul);
+  translate: 0 -8px;
+}
+
+@keyframes respira {
+  50% {
+    transform: scale(1.012, 0.985);
+  }
+}
+
+@keyframes pula {
+  30% {
+    transform: translateY(-26px) scale(0.98, 1.03);
+  }
+  60% {
+    transform: scale(1.04, 0.96);
+  }
+}
+
+/* Tela estreita */
+.is-estreito .rodape {
+  padding: 0 18px 46px;
+  min-height: 640px;
+}
+
+.is-estreito .rodape__sino {
+  position: absolute;
+  right: 20px;
+  top: -6px;
+  width: 150px;
+  height: auto;
+}
+
+.is-estreito .rodape__sino-alvo {
+  position: absolute;
+  right: 30px;
+  top: 40px;
+  width: 130px;
+  height: 130px;
+}
+
+.is-estreito .rodape__cachorro {
+  width: 214px;
+  margin: 92px 0 -31px;
+  z-index: 3;
+}
+
+.is-estreito .rodape__marca {
+  margin-bottom: 22px;
+  width: 866px;
+  max-width: none;
+}
+
+.is-estreito .rodape__nav {
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  margin-top: 26px;
+  font-size: 18px;
+  order: 2;
+}
+
+.is-estreito .rodape__link {
+  height: 64px;
+}
+
+.is-estreito .rodape__cta {
+  order: 1;
+}

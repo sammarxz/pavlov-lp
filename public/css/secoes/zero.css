@@ -1,0 +1,40 @@
+/* 02 Método: receita recuperada. */
+
+.carteira__couro {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: 120px;
+}
+
+.zero__numero {
+  font-size: 200px;
+  line-height: 1;
+  color: var(--laranja);
+}
+
+.zero__pergunta {
+  font-size: 44.2px;
+  line-height: 1.05;
+}
+
+/* Tela estreita */
+.is-estreito .zero__antecipou {
+  margin-bottom: 26px;
+}
+
+.is-estreito .zero__numero {
+  margin: -14px 0 0;
+  font-size: 122px;
+  line-height: 1.05;
+}
+
+.is-estreito .carteira {
+  width: 190px;
+  height: 278px;
+  margin: 0 auto;
+}
+
+.is-estreito .zero__pergunta {
+  font-size: 32px;
+}

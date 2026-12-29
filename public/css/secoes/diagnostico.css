@@ -1,0 +1,190 @@
+/* Chegada: diagnóstico gratuito. */
+
+.sentido {
+  padding-top: 0;
+}
+
+.sentido__texto {
+  margin-top: 12px;
+}
+
+.portal {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.portal__arco {
+  width: 100%;
+}
+
+.portal__nome {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 69px;
+  text-align: center;
+  color: var(--creme);
+  font-size: 48.4px;
+  line-height: 1.1;
+}
+
+.ficha {
+  background: var(--papel);
+  border-radius: 42px;
+  padding: 46px 38px 30px;
+  display: flex;
+  flex-direction: column;
+  z-index: 3;
+}
+
+.ficha__titulo {
+  font-size: 30px;
+  line-height: 1.1;
+  max-width: 300px;
+}
+
+.ficha__progresso {
+  display: flex;
+  gap: 6px;
+  margin: 18px 0 22px;
+}
+
+.ficha__parte {
+  flex: 1;
+  height: 9px;
+  border-radius: 9px;
+  background: var(--areia);
+  transition: background 0.3s;
+}
+
+.ficha__parte.is-feita {
+  background: var(--laranja);
+}
+
+.ficha__rotulo {
+  font-size: 19px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.ficha__campo {
+  flex: 1;
+}
+
+.ficha__entrada {
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  background: var(--creme);
+  padding: 18px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.ficha__entrada--area {
+  min-height: 130px;
+  resize: none;
+}
+
+.ficha__entrada::placeholder {
+  color: #6b655b;
+}
+
+.ficha__opcao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 16px;
+  background: var(--creme);
+  padding: 0 16px;
+  height: 50px;
+  margin: 0 0 8px;
+  font-size: 16.5px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    translate 0.2s;
+  font-weight: 600;
+}
+
+.ficha__opcao:hover {
+  translate: 4px 0;
+}
+
+.ficha__opcao:has(:checked) {
+  background: var(--amarelo);
+}
+
+.ficha__radio {
+  accent-color: var(--tinta);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.ficha__erro {
+  color: #b3260a;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 23px;
+  margin-top: 4px;
+}
+
+.ficha__acoes {
+  display: flex;
+  gap: 10px;
+}
+
+.ficha__acoes .btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.ficha__voltar {
+  border-radius: 99px;
+  background: var(--areia);
+  padding: 0 20px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.ficha__voltar--largo {
+  height: 55px;
+}
+
+.ficha__nota {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.diagnostico__titulo {
+  line-height: 1.02;
+}
+
+/* Tela estreita */
+.is-estreito .diagnostico {
+  padding-top: 64px;
+  padding-right: 66px;
+}
+
+.is-estreito .portal {
+  zoom: 0.62;
+  width: 299.4px;
+  height: 296px;
+  align-self: center;
+  margin: 110px 0 -28px 77px;
+}
+
+.is-estreito .ficha {
+  width: calc(100% + 48px);
+  max-width: none;
+  min-height: 560px;
+  padding: 34px 22px 22px;
+}
+
+.is-estreito .ficha__titulo {
+  font-size: 28px;
+}

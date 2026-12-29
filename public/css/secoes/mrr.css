@@ -1,0 +1,79 @@
+/* 06 Evolução do MRR. */
+
+.escada {
+  display: flex;
+  align-items: flex-end;
+  gap: 5.7px;
+  padding-bottom: 35px;
+}
+
+.escada__degrau {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.escada__barra {
+  display: block;
+  width: 100%;
+  border-radius: 12px 12px 4px 4px;
+  background: var(--amarelo);
+  transform-origin: 0 100%;
+}
+
+.escada__mes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -31px;
+  text-align: center;
+  font: 400 18px/1 var(--numero);
+  text-transform: uppercase;
+}
+
+/* Dois sprites na mesma caixa: parado e saltando */
+.escada__cao {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 130px;
+  aspect-ratio: 130 / 183;
+  z-index: 2;
+  margin: -181px 0 0 -65px;
+}
+
+.escada__salto,
+.escada__cao.is-saltando > .escada__parado {
+  visibility: hidden;
+}
+
+.escada__cao.is-saltando > .escada__salto {
+  visibility: visible;
+}
+
+.mrr__numero {
+  z-index: 3;
+  pointer-events: none;
+  font-family: var(--numero);
+  color: var(--amarelo);
+}
+
+/* Tela estreita */
+.is-estreito .escada {
+  zoom: 0.62;
+  width: 558px;
+  height: 330px;
+  max-width: none;
+  gap: 4px;
+  margin-top: 130px;
+}
+
+.is-estreito .escada__mes {
+  font-size: 21px;
+}
+
+.is-estreito .escada__degrau:first-of-type .escada__mes {
+  white-space: nowrap;
+}

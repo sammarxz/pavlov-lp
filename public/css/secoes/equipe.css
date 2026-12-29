@@ -1,0 +1,26 @@
+/* Time de produto. */
+
+.equipe > .l-secao__fundo {
+  inset: -26px -1500px;
+  --m:
+    radial-gradient(circle at 50% 100%, #000 26px, transparent 26.5px) 0 0/52px 26px
+      repeat-x,
+    radial-gradient(circle at 50% 0, #000 26px, transparent 26.5px) 0 100%/52px 26px
+      repeat-x,
+    linear-gradient(#000 0 0) 0 50%/100% calc(100% - 51px) no-repeat;
+  -webkit-mask: var(--m);
+  mask: var(--m);
+}
+
+/* Tela estreita */
+.is-estreito .quebra-cabeca {
+  zoom: 0.6;
+  width: 582.3px;
+  height: 264.6px;
+  max-width: none;
+  margin-left: -60px;
+}
+
+.is-estreito .equipe > .l-secao__fundo {
+  inset: -14px -1500px;
+}

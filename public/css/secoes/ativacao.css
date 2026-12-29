@@ -1,0 +1,279 @@
+/* 04 Ativação: dois caminhos. */
+
+.balao__fundo {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.balao__fala {
+  position: relative;
+  padding: 20px 44px 0 32px;
+  font-size: 17.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.balao {
+  transform-origin: 100% 75%;
+}
+
+.cao-aponta__bravo,
+.cao-aponta.is-bravo > .cao-aponta__feliz {
+  visibility: hidden;
+}
+
+.cao-aponta.is-bravo > .cao-aponta__bravo {
+  visibility: visible;
+}
+
+.cao-aponta {
+  z-index: 4;
+  height: calc(var(--h) * 1px);
+  transform-origin: 50% 60%;
+  user-select: none;
+}
+
+.cao-aponta.is-apontando {
+  animation: aponta 0.7s var(--mola);
+}
+
+.caminhos {
+  display: flex;
+  background: var(--papel);
+  border-radius: 42px;
+  overflow: hidden;
+}
+
+.caminhos__texto {
+  width: 363px;
+  flex: none;
+  background: var(--tinta);
+  color: var(--creme);
+  padding: 40px 38px;
+  position: relative;
+  --enfase: var(--amarelo);
+}
+
+.caminhos__chamada {
+  font-size: 58.4px;
+  line-height: 1.03;
+  white-space: nowrap;
+}
+
+.caminhos__apoio {
+  font-size: 15.3px;
+  margin: 17px 0 24px;
+}
+
+.caminhos__simulador {
+  flex: 1;
+  padding: 47px 40px 0 42px;
+  position: relative;
+  font-size: 16px;
+}
+
+.caminhos__abas {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0 40px;
+}
+
+.caminhos__aba {
+  flex: 1;
+  height: 45px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--areia);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.caminhos__aba[aria-pressed='true'] {
+  background: var(--tinta);
+  color: var(--creme);
+}
+
+.caminhos__progresso {
+  display: flex;
+  height: 12px;
+  gap: 5px;
+  margin-bottom: 18px;
+}
+
+.caminhos__parte {
+  flex: 1;
+  border-radius: 99px;
+  background: linear-gradient(var(--laranja), var(--laranja)) no-repeat 0/0 100%
+    var(--areia);
+  overflow: hidden;
+  transition: background-size 0.4s var(--sai);
+}
+
+.caminhos__etapa {
+  font-size: 14px;
+  color: var(--cinza);
+}
+
+.caminhos__parte.is-feita {
+  background-size: 101% 100%;
+}
+
+.caminhos__corpo {
+  min-height: 215px;
+}
+
+.caminhos__titulo {
+  font: 400 37.5px/1.15 var(--display);
+  text-transform: uppercase;
+  margin: 2px 0 16px;
+}
+
+.caminhos__campos {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 10px;
+}
+
+.caminhos__campo {
+  border-radius: 14px;
+  background: var(--creme);
+  padding: 8px 14px 9px;
+  font-size: 13px;
+  color: var(--cinza);
+  display: block;
+  line-height: 1.4;
+}
+
+.caminhos__valor {
+  display: block;
+  font-size: 16px;
+  color: var(--tinta);
+}
+
+.caminhos__acoes {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-top: 22px;
+}
+
+.caminhos__acoes .btn {
+  height: 50px;
+  font-size: 15.5px;
+}
+
+.caminhos__nota {
+  position: absolute;
+  left: 42px;
+  bottom: 36px;
+  font-size: 13px;
+  color: var(--cinza);
+}
+
+.atalho {
+  overflow: visible;
+}
+
+.atalho__caminho {
+  fill: none;
+  stroke: var(--amarelo);
+  stroke-width: 24;
+  stroke-linecap: round;
+}
+
+.ticket {
+  transform-origin: 50% 60%;
+  animation: chora 4.5s ease-in-out infinite;
+}
+
+@keyframes aponta {
+  40% {
+    transform: translate(-14px, 12px) rotate(-5deg);
+  }
+}
+
+/* Tela estreita */
+.is-estreito .ativacao {
+  padding-top: 92px;
+}
+
+.is-estreito .balao {
+  width: 215px;
+  height: 92px;
+  margin-top: 22px;
+}
+
+.is-estreito .balao__fundo {
+  width: 270px;
+  transform: scaleX(0.8);
+  transform-origin: 0 0;
+}
+
+.is-estreito .balao__fala {
+  padding: 20px 0 0 22px;
+  font-size: 15px;
+  max-width: 182px;
+}
+
+.is-estreito .cao-aponta {
+  position: absolute;
+  right: 14px;
+  top: 84px;
+  width: 122px;
+  height: auto;
+  aspect-ratio: 177 / 256;
+}
+
+.is-estreito .caminhos {
+  flex-direction: column;
+  width: 100%;
+  border-radius: 20px;
+}
+
+.is-estreito .caminhos__texto {
+  width: 100%;
+  padding: 28px 24px;
+}
+
+.is-estreito .caminhos__chamada {
+  font-size: 43px;
+  line-height: 1.16;
+}
+
+.is-estreito .caminhos__apoio {
+  font-size: 16px;
+}
+
+.is-estreito .caminhos__simulador {
+  padding: 26px 20px 22px;
+}
+
+.is-estreito .caminhos__abas {
+  margin: 12px 0 24px;
+  gap: 6px;
+}
+
+.is-estreito .caminhos__aba {
+  font-size: 13.5px;
+  height: 46px;
+}
+
+.is-estreito .caminhos__titulo {
+  font-size: 30px;
+}
+
+.is-estreito .caminhos__nota {
+  position: static;
+  margin-top: 18px;
+}
+
+.is-estreito .caminhos__corpo {
+  min-height: 226px;
+}
+
+.is-estreito .caminhos__acoes {
+  flex-wrap: wrap;
+}

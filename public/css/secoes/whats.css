@@ -1,0 +1,323 @@
+/* 03 Whats Agenda: antes e depois. */
+
+.calendario {
+  transform-origin: 60% 90%;
+  animation: chora 4s ease-in-out infinite;
+}
+
+.comparador {
+  border-radius: 42px;
+  overflow: hidden;
+  background: var(--papel);
+  --corte: 66%;
+}
+
+.tela {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 44px 1fr auto;
+  background: var(--papel);
+}
+
+.tela--antes {
+  background: var(--areia);
+  clip-path: inset(0 calc(100% - var(--corte)) 0 0);
+  z-index: 1;
+}
+
+.tela__barra {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0 30px;
+}
+
+.tela__bolinha {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #18161226;
+}
+
+.tela--depois .tela__bolinha:nth-child(1) {
+  background: var(--laranja);
+}
+
+.tela--depois .tela__bolinha:nth-child(2) {
+  background: var(--amarelo);
+}
+
+.tela--depois .tela__bolinha:nth-child(3) {
+  background: var(--lima);
+}
+
+.tela__conteudo {
+  padding: 42px 0 0 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.tela__imagem {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.tela__foto {
+  height: 330px;
+  width: auto;
+}
+
+.tela__osso {
+  display: block;
+  height: 26px;
+  border-radius: 6px;
+  background: #c9bdab;
+}
+
+.tela__osso--1 {
+  width: 290px;
+  height: 40px;
+}
+
+.tela__osso--2 {
+  width: 240px;
+  height: 40px;
+}
+
+.tela__osso--3 {
+  width: 200px;
+  height: 14px;
+}
+
+.tela__botao {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 99px;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.tela--depois .tela__botao {
+  background: var(--laranja);
+  color: var(--tinta);
+}
+
+.tela--depois .tela__conteudo {
+  padding-left: 122px;
+}
+
+.tela__botao--apagado {
+  background: #c9bdab;
+  color: #5e5647;
+}
+
+.tela__retrato {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #d3c7b5;
+}
+
+.tela__pessoa {
+  fill: #a99c88;
+  width: 100%;
+}
+
+.tela__legenda {
+  grid-column: 1/-1;
+  padding: 13px 36px 14px;
+  font-size: 15.5px;
+  line-height: 1.4;
+  background: var(--papel);
+}
+
+.tela__momento {
+  font: 400 19px/1 var(--display);
+  text-transform: uppercase;
+  margin-right: 8px;
+}
+
+.tela--antes .tela__legenda {
+  background: #d5cabb;
+  padding-right: calc(50% + 24px);
+}
+
+.tela--depois .tela__legenda {
+  padding-left: calc(50% + 24px);
+}
+
+.agenda {
+  display: grid;
+  grid-template-columns: repeat(7, 40px);
+  gap: 5px;
+}
+
+.agenda__dia {
+  height: 32px;
+  border-radius: 9px;
+  background: #18161212;
+  transition:
+    background 0.3s,
+    scale 0.4s var(--mola);
+}
+
+.agenda__dia.is-cheio {
+  scale: 1.04;
+}
+
+.agenda__dia.is-cheio:nth-child(4n) {
+  background: var(--rosa);
+}
+
+.agenda__dia.is-cheio:nth-child(4n + 1) {
+  background: var(--amarelo);
+}
+
+.agenda__dia.is-cheio:nth-child(4n + 2) {
+  background: var(--azul);
+}
+
+.agenda__dia.is-cheio:nth-child(4n + 3) {
+  background: var(--lima);
+}
+
+.comparador__aviso {
+  position: absolute;
+  right: 28px;
+  top: 9px;
+  z-index: 3;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--amarelo);
+  padding: 4px 13px;
+  border-radius: 99px;
+}
+
+.comparador__fio {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--corte);
+  width: 6px;
+  margin-left: -3px;
+  background: var(--tinta);
+  z-index: 2;
+}
+
+.comparador__controle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  z-index: 4;
+  cursor: ew-resize;
+}
+
+.comparador__pega {
+  position: absolute;
+  left: var(--corte);
+  top: 50%;
+  translate: -50% -50%;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: var(--papel);
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  pointer-events: none;
+}
+
+.comparador__controle:focus-visible ~ .comparador__pega {
+  outline: 4px solid var(--azul);
+  outline-offset: 4px;
+}
+
+/* Tela estreita */
+.is-estreito .comparador {
+  zoom: 0.62;
+  width: 558px;
+  height: 690px;
+  max-width: none;
+}
+
+.is-estreito .tela__conteudo,
+.is-estreito .tela--depois .tela__conteudo {
+  padding: 36px 0 0 26px;
+}
+
+.is-estreito .tela__osso--1 {
+  width: 230px;
+}
+
+.is-estreito .tela__osso--2 {
+  width: 190px;
+}
+
+.is-estreito .tela__osso--3 {
+  width: 160px;
+}
+
+.is-estreito .agenda {
+  grid-template-columns: repeat(7, 30px);
+  gap: 4px;
+}
+
+.is-estreito .agenda__dia {
+  height: 36px;
+}
+
+.is-estreito .tela__botao {
+  font-size: 21px;
+  padding: 13px 18px;
+  white-space: nowrap;
+}
+
+.is-estreito .tela__botao--apagado {
+  font-size: 19px;
+}
+
+.is-estreito .tela__legenda {
+  font-size: 21px;
+  line-height: 1.3;
+  padding: 14px 18px 16px;
+  min-height: 196px;
+}
+
+.is-estreito .tela--antes .tela__legenda {
+  padding-right: calc(50% + 10px);
+}
+
+.is-estreito .tela--depois .tela__legenda {
+  padding-left: calc(50% + 20px);
+}
+
+.is-estreito .tela__momento {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 6px;
+}
+
+.is-estreito .comparador__aviso {
+  font-size: 20px;
+  top: 6px;
+}
+
+.is-estreito .tela__retrato {
+  width: 170px;
+  height: 170px;
+}

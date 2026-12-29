@@ -1,0 +1,57 @@
+/* 02 Método: cinco etapas. */
+
+.etapa__fundo {
+  z-index: 1;
+  border-radius: 42px;
+  background: var(--cor);
+  rotate: var(--g);
+}
+
+.cartao-triste {
+  transform-origin: 70% 90%;
+  animation: chora 3.4s ease-in-out infinite;
+}
+
+.ima__moeda {
+  position: absolute;
+  width: 38px;
+}
+
+.etapa__chip {
+  font: 600 13px/1 var(--texto);
+  text-transform: uppercase;
+  padding: 9px 15px;
+  border-radius: 99px;
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+/* Tela estreita */
+.is-estreito .etapa {
+  position: relative;
+  background: var(--cor);
+  border-radius: 34px;
+  padding: 26px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 46px;
+  width: 100%;
+}
+
+.is-estreito .ima {
+  zoom: 0.66;
+  width: 518px;
+  height: 351px;
+  max-width: none;
+}
+
+.is-estreito .etapa:last-child {
+  margin-bottom: 0;
+}
+
+.is-estreito .etapa__arte {
+  align-self: center;
+  width: min(var(--w) * 1px, 100%, 290px * var(--w) / var(--h));
+}
