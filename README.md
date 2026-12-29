@@ -2,7 +2,7 @@
 
 Landing page da Pavlov: um tabuleiro que conta a história conforme a página rola.
 
-HTML, CSS e JavaScript puros. Não há build para desenvolver: só a publicação junta os arquivos, com o esbuild, para o site abrir mais rápido.
+HTML, CSS e JavaScript puros. Não há build para desenvolver: só a publicação embute o CSS e o JavaScript na página, com o esbuild, para o site abrir mais rápido.
 
 ## Como rodar
 
@@ -23,7 +23,7 @@ Na primeira vez, rode `npm install` antes do build ou do deploy.
 | Comando | O que faz |
 | --- | --- |
 | `npm start` | abre um servidor local com os arquivos de `public/` |
-| `npm run build` | monta `dist/`, com um CSS e um JavaScript só |
+| `npm run build` | monta `dist/`, com o CSS e o JavaScript dentro da página |
 | `npm run format` | formata o código com o Prettier |
 | `npm run deploy` | roda o build e publica `dist/` no Surge, no endereço de `public/CNAME` |
 
