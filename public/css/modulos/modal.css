@@ -1,0 +1,133 @@
+/* Janela em forma de carta. */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__fundo {
+  position: absolute;
+  inset: 0;
+  background: #181612c7;
+  animation: some 0.3s reverse;
+}
+
+.modal__carta {
+  position: relative;
+  width: min(100%, var(--larg, 620px));
+  max-height: min(88dvh, 860px);
+  display: flex;
+  flex-direction: column;
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: 42px;
+  overflow: hidden;
+  animation: vira 0.55s var(--sai);
+  outline: 0;
+}
+
+.modal__topo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 28px;
+  background: var(--cor, var(--amarelo));
+  border-radius: 42px 42px 0 0;
+}
+
+.modal__titulo {
+  flex: 1;
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.12;
+}
+
+.modal__fechar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--papel);
+  font-size: 26px;
+  line-height: 1;
+  flex: none;
+}
+
+.modal__fechar:hover {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.modal__corpo {
+  padding: 26px 28px 32px;
+  overflow: auto;
+  font-size: 17px;
+  line-height: 1.5;
+  display: grid;
+  gap: 14px;
+  overscroll-behavior: contain;
+  grid-auto-rows: max-content;
+}
+
+.modal__corpo h3 {
+  font-weight: 700;
+}
+
+.modal__corpo small {
+  font-size: 14px;
+  color: var(--cinza);
+}
+
+.fala {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--creme);
+}
+
+.fala__tempo {
+  font: 400 17px/1.5 var(--numero);
+}
+
+.video-vago {
+  height: clamp(130px, 24vh, 220px);
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--cinza);
+  font-size: 15px;
+  padding: 16px;
+  background: var(--creme);
+}
+
+.modal__corpo .link {
+  justify-self: start;
+}
+
+@keyframes some {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vira {
+  from {
+    transform: perspective(1200px) translateY(60vh) rotateY(70deg) rotate(-14deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .modal {
+    padding: 10px;
+    align-items: end;
+  }
+}

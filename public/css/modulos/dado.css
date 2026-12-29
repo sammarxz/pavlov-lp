@@ -1,0 +1,56 @@
+/* Dado do início da trilha. */
+
+.dado {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 600 19px/1 var(--texto);
+  color: var(--papel);
+  letter-spacing: -0.02em;
+}
+
+.dado__face {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: var(--papel);
+  display: grid;
+  grid-template: 'a b c' 1fr 'd e f' 1fr 'g h i' 1fr / 1fr 1fr 1fr;
+  padding: 9px;
+  rotate: -8deg;
+  transition: rotate 0.5s var(--mola);
+  animation: chama 2.6s ease-in-out infinite;
+}
+
+.dado:hover .dado__face {
+  rotate: 24deg;
+}
+
+.dado__ponto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--laranja);
+  place-self: center;
+}
+
+@keyframes chama {
+  0%,
+  70%,
+  100% {
+    transform: none;
+  }
+  78% {
+    transform: rotate(-14deg) translateY(-7px);
+  }
+  86% {
+    transform: rotate(10deg);
+  }
+}
+
+/* Tela estreita */
+.is-estreito .dado {
+  order: 9;
+  align-self: center;
+  height: 64px;
+}

@@ -1,0 +1,11 @@
+/* Nuvem ao fundo. */
+
+.nuvem {
+  animation: nuvem 9s ease-in-out infinite alternate;
+}
+
+@keyframes nuvem {
+  to {
+    transform: translateX(46px);
+  }
+}

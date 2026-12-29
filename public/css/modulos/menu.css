@@ -1,0 +1,190 @@
+/* Solto sobre a abertura; vira uma pílula quando a página anda (.is-solto). */
+
+.menu {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  top: 10px;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  width: 1296px;
+  max-width: calc(100vw - 32px);
+  height: 58px;
+  padding: 0 8px 0 24px;
+  border-radius: 99px;
+  font-size: 16px;
+  color: var(--tinta);
+  transition:
+    transform 0.5s var(--sai),
+    width 0.5s var(--sai),
+    background 0.3s;
+}
+
+.menu.is-solto {
+  width: 930px;
+  top: 16px;
+  background: var(--papel);
+}
+
+.menu.is-oculto {
+  transform: translateY(-180%);
+}
+
+.menu__nav {
+  display: flex;
+  gap: 4px;
+  margin: 0 auto;
+}
+
+.menu__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 99px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.25s;
+}
+
+.menu__nav .menu__item:hover {
+  background: #18161214;
+}
+
+.menu__item.is-atual {
+  background: var(--amarelo);
+}
+
+.menu__cta {
+  padding: 0 18px;
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.menu__cta:hover {
+  background: #34302a;
+}
+
+.menu__abre {
+  display: none;
+}
+
+.menu__traco,
+.menu__traco::before,
+.menu__traco::after {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 2.5px;
+  border-radius: 9px;
+  background: var(--tinta);
+  transition: 0.25s;
+}
+
+.menu__traco::before {
+  transform: translateY(-7px);
+}
+
+.menu__traco::after {
+  transform: translateY(4.5px);
+}
+
+.menu.is-aberto .menu__traco {
+  background: none;
+}
+
+.menu.is-aberto .menu__traco::before {
+  transform: translateY(0) rotate(45deg);
+}
+
+.menu.is-aberto .menu__traco::after {
+  transform: translateY(-2.5px) rotate(-45deg);
+}
+
+@media (max-width: 1180px) {
+  .menu__item {
+    padding: 0 11px;
+  }
+}
+
+.menu .menu__logo {
+  padding: 0;
+  transform-origin: 50% 0;
+}
+
+.menu__logo .logo {
+  width: auto;
+  height: 33px;
+}
+
+/* Tela estreita */
+.is-estreito .menu {
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  translate: none;
+  width: auto;
+  max-width: none;
+  height: 54px;
+  padding: 0 6px 0 18px;
+}
+
+.is-estreito .menu.is-aberto {
+  background: var(--papel);
+}
+
+.is-estreito .menu__logo .logo {
+  width: 82px;
+  height: 24px;
+}
+
+.is-estreito .menu__cta {
+  height: 42px;
+  margin-left: auto;
+  padding: 0 13px;
+  font-size: 13px;
+}
+
+.is-estreito .menu__abre {
+  display: flex;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  margin-left: 0;
+  padding: 0;
+}
+
+.is-estreito .menu__nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  padding: 10px;
+  border-radius: 28px;
+  background: var(--papel);
+}
+
+.is-estreito .menu.is-aberto .menu__nav {
+  display: grid;
+}
+
+.is-estreito .menu__nav .menu__item {
+  height: 50px;
+  background: var(--creme);
+}
+
+.is-estreito .menu__nav .menu__item:last-child {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 374px) {
+  .is-estreito .menu__cta {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}

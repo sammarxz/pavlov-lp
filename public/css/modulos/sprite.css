@@ -1,0 +1,22 @@
+/* Sprite: a caixa tem o tamanho da arte, e .sprite__quadros é a janela da folha. */
+
+.sprite {
+  display: block;
+}
+
+:where(.sprite) {
+  position: relative;
+}
+
+.sprite__quadros {
+  position: absolute;
+  display: block;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.sprite--cheio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}

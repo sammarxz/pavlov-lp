@@ -1,0 +1,54 @@
+/* Controle deslizante. */
+
+.controle {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: none;
+  cursor: grab;
+}
+
+.controle:active {
+  cursor: grabbing;
+}
+
+.controle::-webkit-slider-runnable-track {
+  height: 10px;
+  background: var(--trilho, #18161222);
+  border-radius: 9px;
+}
+
+.controle::-moz-range-track {
+  height: 10px;
+  background: var(--trilho, #18161222);
+  border-radius: 9px;
+}
+
+.controle::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--laranja);
+  border: 0;
+  margin-top: -10px;
+  transition: scale 0.2s var(--mola);
+}
+
+.controle::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--laranja);
+  border: 0;
+}
+
+.controle:hover::-webkit-slider-thumb {
+  scale: 1.2;
+}
+
+.controle--claro {
+  --trilho: #faf7f238;
+}

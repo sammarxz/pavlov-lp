@@ -1,0 +1,164 @@
+/* Tabuleiro: casas, faixas com texto, placas e ícones, tingidos pelo tema da seção. */
+
+.tabuleiro {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.tabuleiro svg {
+  position: absolute;
+  left: 0;
+  overflow: visible;
+}
+
+.trilha__casa,
+.trilha__faixa > path:first-child {
+  fill: #18161218;
+  transition: fill 0.45s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.trilha__casa[data-tema='escuro'],
+[data-tema='escuro'] .trilha__casa,
+.trilha__faixa[data-tema='escuro'] > path:first-child {
+  fill: #faf7f221;
+}
+
+.trilha__casa.is-visitada,
+.trilha__faixa.is-visitada > path:first-child {
+  fill: var(--papel);
+}
+
+.trilha__casa.is-atual {
+  fill: var(--amarelo);
+  transition-duration: 0.05s;
+}
+
+.trilha__casa[data-tema='amarelo'].is-atual {
+  fill: var(--tinta);
+}
+
+.trilha__evento .trilha__casa {
+  fill: var(--tinta);
+}
+
+.trilha__evento[data-tema='escuro'] .trilha__casa {
+  fill: var(--azul);
+}
+
+.trilha__casa--evento.is-atual {
+  animation: evento 0.6s var(--mola);
+}
+
+.trilha__faixa text {
+  font-family: var(--texto);
+  font-weight: 600;
+  fill: var(--tinta);
+  opacity: 0.62;
+  transition:
+    fill 0.45s,
+    opacity 0.45s;
+}
+
+.trilha__faixa[data-tema='escuro'] text {
+  fill: var(--papel);
+}
+
+.trilha__faixa.is-visitada text {
+  fill: var(--tinta);
+  opacity: 1;
+}
+
+.trilha__rotulo {
+  font-family: var(--numero);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.trilha__rotulo--numero {
+  fill: var(--tinta);
+}
+
+.trilha__evento .trilha__rotulo {
+  fill: var(--papel);
+}
+
+.trilha__evento .trilha__rotulo--final {
+  fill: var(--amarelo);
+}
+
+.trilha__evento[data-tema='escuro'] .trilha__rotulo,
+.trilha__evento[data-tema='escuro'] .trilha__rotulo--final {
+  fill: var(--tinta);
+}
+
+.trilha__nome {
+  font-family: var(--texto);
+  font-weight: 600;
+  fill: var(--tinta);
+  text-anchor: middle;
+  dominant-baseline: central;
+  letter-spacing: 0.2px;
+}
+
+.trilha__icone {
+  fill: var(--tinta);
+  opacity: 0.28;
+  transition:
+    opacity 0.3s,
+    fill 0.3s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.trilha__icone--claro {
+  fill: var(--papel);
+}
+
+.trilha__icone.is-visitada {
+  opacity: 1;
+  fill: var(--amarelo);
+  animation: evento 0.5s var(--mola);
+}
+
+.trilha__icone.is-apagado {
+  opacity: 0.22 !important;
+  fill: var(--tinta) !important;
+  animation: none !important;
+}
+
+.trilha__inicio path {
+  fill: var(--lima);
+}
+
+.trilha__placa {
+  pointer-events: auto;
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    translate 0.2s var(--sai),
+    scale 0.3s var(--mola);
+}
+
+.trilha__placa:hover {
+  scale: 1.05;
+}
+
+.trilha__placa.is-pisada {
+  animation: pisou 0.7s var(--mola);
+}
+
+@keyframes evento {
+  40% {
+    scale: 1.12;
+    rotate: -3deg;
+  }
+  70% {
+    scale: 0.97;
+    rotate: 2deg;
+  }
+}

@@ -1,0 +1,50 @@
+/* Botão de som, fixo no canto. */
+
+.painel-som {
+  position: fixed;
+  z-index: 19;
+  right: 22px;
+  bottom: 22px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  transition:
+    transform 0.5s var(--sai),
+    opacity 0.3s;
+}
+
+.painel-som.is-oculto {
+  transform: translateY(150%);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.painel-som__botao {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--papel);
+  display: grid;
+  place-items: center;
+}
+
+.painel-som__icone {
+  width: 22px;
+}
+
+.painel-som__botao[aria-pressed='true'] .painel-som__risco {
+  display: none;
+}
+
+.painel-som__botao[aria-pressed='true'] {
+  background: var(--amarelo);
+}
+
+/* Tela estreita */
+.is-estreito .painel-som {
+  right: 10px;
+  bottom: 12px;
+  gap: 8px;
+  transform-origin: 100% 100%;
+  scale: 0.86;
+}

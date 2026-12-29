@@ -1,0 +1,15 @@
+/* Camada das moedas, do confete e das cartas em voo. */
+
+.voo {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.voo > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+}

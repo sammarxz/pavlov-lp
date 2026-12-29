@@ -1,0 +1,36 @@
+.link {
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  white-space: nowrap;
+  transition: text-underline-offset 0.25s var(--sai);
+}
+
+/* Sem especificidade, para .l-coord continuar mandando na posição */
+:where(.link) {
+  position: relative;
+}
+
+/* Área de toque maior que o texto */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: -12px -8px;
+}
+
+.link:hover {
+  text-underline-offset: 8px;
+}
+
+.link--menor {
+  font-size: 15px;
+}
+
+/* Tela estreita */
+.is-estreito .link {
+  align-self: flex-start;
+  font-size: 15.5px;
+  line-height: 28px;
+}

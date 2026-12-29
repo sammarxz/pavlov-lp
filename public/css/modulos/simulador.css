@@ -1,0 +1,141 @@
+/* Tabelas, campos e resumo dentro das janelas dos simuladores. */
+
+.comparativo {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 3px;
+  border-radius: 20px;
+  overflow: hidden;
+  font-size: 15px;
+}
+
+.comparativo > * {
+  background: var(--creme);
+  padding: 9px 11px;
+  border: 0;
+  min-width: 0;
+  font-style: normal;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.comparativo__entrada {
+  width: 100%;
+  font-weight: 700;
+  background: var(--luz);
+  font-size: 16px;
+}
+
+.comparativo__total {
+  font: 400 22px/1 var(--numero);
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.campos__campo {
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.prazos {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.prazos__titulo {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.prazos__radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.prazos__opcao {
+  background: var(--creme);
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prazos__radio:checked + .prazos__opcao {
+  background: var(--tinta);
+  color: var(--creme);
+}
+
+.prazos__radio:focus-visible + .prazos__opcao {
+  outline: 4px solid var(--azul);
+}
+
+.resumo {
+  background: var(--tinta);
+  color: var(--papel);
+  border-radius: 28px;
+  padding: 24px;
+}
+
+.resumo__total {
+  display: block;
+  font-family: var(--numero);
+  font-size: clamp(40px, 8vw, 60px);
+  line-height: 1.15;
+  color: var(--amarelo);
+}
+
+.resumo__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 12px 0 0;
+}
+
+.resumo__rotulo {
+  font-size: 14px;
+}
+
+.resumo__valor {
+  margin: 0;
+  font-weight: 700;
+}
+
+.campos__entrada {
+  border-radius: 14px;
+  border: 0;
+  padding: 14px;
+  background: var(--creme);
+  font-weight: 700;
+  font-size: 16px;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .comparativo {
+    font-size: 13px;
+  }
+
+  .comparativo > * {
+    padding: 8px 7px;
+  }
+
+  .comparativo__entrada {
+    font-size: 16px;
+    padding: 8px 5px;
+  }
+}
