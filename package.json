@@ -8,7 +8,7 @@
     "start": "npx --yes serve public",
     "build": "node scripts/build.mjs",
     "format": "npx --yes prettier@3 --write public scripts",
-    "deploy": "npm run build && npx --yes surge dist"
+    "deploy": "npm run build && npx --yes surge dist publish"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"
