@@ -2,8 +2,9 @@
 .env
 .env.*
 
-# Dependências e temporários
+# Dependências, publicação e temporários
 node_modules/
+dist/
 *.log
 
 # Sistema e editores

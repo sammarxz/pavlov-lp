@@ -6,7 +6,11 @@
   "type": "module",
   "scripts": {
     "start": "npx --yes serve public",
-    "format": "npx --yes prettier@3 --write public",
-    "deploy": "npx --yes surge public"
+    "build": "node scripts/build.mjs",
+    "format": "npx --yes prettier@3 --write public scripts",
+    "deploy": "npm run build && npx --yes surge dist"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }
