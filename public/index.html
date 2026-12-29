@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pavlov</title>
+    <meta
+      name="description"
+      content="Seu time já sabe construir software. A gente ajuda a decidir o que vale construir."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ff481f" />
+    <link rel="preload" href="fonts/pavlov-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/main.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <a class="pular-link" href="#diagnostico">Agendar diagnóstico gratuito</a>
+    <header class="menu" id="menu">
+      <button class="menu__item menu__logo" id="menu-logo" aria-label="Pavlov, tocar o sino">
+        <svg class="logo" viewBox="95 15 125 35" fill="currentColor" aria-hidden="true">
+          <use href="img/simbolos.svg#logo" />
+        </svg>
+      </button>
+      <nav class="menu__nav" id="menu-nav" aria-label="Principal">
+        <a class="menu__item" href="#prioridade">Prioridades</a> <a class="menu__item" href="#metodo">Método</a>
+        <a class="menu__item" href="#whats">Cases</a> <a class="menu__item" href="#calculadora">Calculadora</a>
+        <a class="menu__item" href="#dias">90 dias</a>
+      </nav>
+      <a class="menu__item menu__cta" href="#diagnostico"> <span>Agendar diagnóstico gratuito</span></a>
+      <button
+        class="menu__item menu__abre"
+        id="menu-abre"
+        aria-expanded="false"
+        aria-controls="menu-nav"
+        aria-label="Menu"
+      >
+        <i class="menu__traco"> </i>
+      </button>
+    </header>
+    <div id="rolagem">
+      <main class="l-palco" id="palco">
+        <div class="l-camera" id="camera">
+          <div class="l-mundo" id="mundo">
+            <div class="tabuleiro" id="tabuleiro" aria-hidden="true"></div>
+            <section class="l-secao hero" id="inicio" data-tema="vermelho" style="--alt: 900" aria-label="Abertura">
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <div class="hero__cena l-coord" style="--x: 0; --y: 0; --w: 1440; --h: 1021" aria-hidden="true">
+                  <svg class="hero__aneis" viewBox="0 0 1440 1021">
+                    <image href="img/hero-aneis.svg" width="1440" height="1021" />
+                  </svg>
+                  <span class="hero__toque sprite" id="cao-toca" data-sprite="cao-toca">
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                  <svg class="hero__cachorro" viewBox="0 0 1440 1021">
+                    <use href="img/hero-cachorro.svg#corpo" />
+                    <use class="hero__pupilas" href="img/hero-cachorro.svg#pupilas" />
+                    <use href="img/hero-cachorro.svg#frente" />
+                  </svg>
+                </div>
+                <h1 class="hero__titulo l-coord" id="hero-t" style="--x: 96; --y: 183; --w: 770; --h: 350">
+                  <span class="u-so-leitor">Quanto do que seu time construiu no último trimestre virou receita?</span>
+                  <svg
+                    class="hero__letras"
+                    style="top: 0px"
+                    width="749.2"
+                    height="74.5"
+                    viewBox="0 0 6349 631"
+                    aria-hidden="true"
+                  >
+                    <use href="img/hero-titulo.svg#linha-1" />
+                  </svg>
+                  <svg
+                    class="hero__letras"
+                    style="top: 90px"
+                    width="761.9"
+                    height="74.5"
+                    viewBox="0 0 6457 631"
+                    aria-hidden="true"
+                  >
+                    <use href="img/hero-titulo.svg#linha-2" />
+                  </svg>
+                  <svg
+                    class="hero__letras"
+                    style="top: 180px"
+                    width="722.2"
+                    height="74.5"
+                    viewBox="0 0 6120 631"
+                    aria-hidden="true"
+                  >
+                    <use href="img/hero-titulo.svg#linha-3" />
+                  </svg>
+                  <svg
+                    class="hero__letras"
+                    style="top: 270px"
+                    width="611.8"
+                    height="74.5"
+                    viewBox="0 0 5185 631"
+                    aria-hidden="true"
+                  >
+                    <use href="img/hero-titulo.svg#linha-4" />
+                  </svg>
+                  <b
+                    class="hero__etiqueta"
+                    style="left: 137px; top: 147px; --c: var(--amarelo); --g: -6deg"
+                    aria-hidden="true"
+                    >Retenção</b
+                  >
+                  <b
+                    class="hero__etiqueta"
+                    style="left: 508px; top: 67px; --c: var(--papel); --g: 0deg"
+                    aria-hidden="true"
+                    >Churn</b
+                  >
+                  <b
+                    class="hero__etiqueta"
+                    style="left: 500px; top: 243px; --c: var(--rosa); --g: 5deg"
+                    aria-hidden="true"
+                    >Ativação</b
+                  >
+                </h1>
+                <p class="hero__apoio l-coord" style="--x: 96; --y: 553; --w: 618">
+                  Seu time já sabe construir software. A gente ajuda a decidir o que vale construir.
+                  <b>Aqui, comportamento vira receita.</b>
+                </p>
+                <div class="hero__acoes l-coord" style="--x: 96; --y: 669; --w: 640">
+                  <a class="btn btn--primario" href="#diagnostico">Agendar diagnóstico gratuito</a>
+                  <a class="btn btn--vidro" href="#prioridade">Comparar prioridades</a>
+                </div>
+                <button
+                  class="hero__sino l-coord"
+                  id="mascote"
+                  style="--x: 800; --y: 130; --w: 640; --h: 730"
+                  aria-label="Tocar o sino da Pavlov"
+                ></button>
+              </div>
+            </section>
+            <section
+              class="l-secao l-secao--trilha-esquerda resultados"
+              id="resultados"
+              data-tema="escuro"
+              style="--alt: 1320.6"
+              aria-label="Resultados da Whats Agenda"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <button
+                  class="dado l-coord"
+                  id="dado"
+                  style="--x: 1150; --y: 92; --w: 240; --h: 80"
+                  aria-label="Jogar o dado e avançar na trilha"
+                >
+                  <span class="dado__face" aria-hidden="true">
+                    <i class="dado__ponto" style="grid-area: a"> </i> <i class="dado__ponto" style="grid-area: c"> </i>
+                    <i class="dado__ponto" style="grid-area: e"> </i> <i class="dado__ponto" style="grid-area: g"> </i>
+                    <i class="dado__ponto" style="grid-area: i"> </i>
+                  </span>
+                  <span>Jogue o dado</span>
+                </button>
+                <div
+                  class="espelho espelho--amarelo l-coord"
+                  id="espelho-2x"
+                  style="--x: 291; --y: 290; --w: 340; --h: 366"
+                >
+                  <strong class="espelho__dobro">
+                    <span class="espelho__numero">2</span><small class="espelho__vezes">×</small></strong
+                  >
+                  <p>o faturamento e o número de clientes em três meses</p>
+                </div>
+                <div
+                  class="espelho espelho--azul l-coord"
+                  id="espelho-churn"
+                  style="--x: 651; --y: 290; --w: 498; --h: 366"
+                >
+                  <div class="churn">
+                    <s class="churn__antes"
+                      >40%<svg class="churn__risco" viewBox="0 0 138 28" aria-hidden="true">
+                        <path
+                          id="risco-40"
+                          pathLength="1"
+                          d="M3 24C45 22 95 10 134 4"
+                          fill="none"
+                          stroke="#ff481f"
+                          stroke-width="7"
+                          stroke-linecap="round"
+                        /></svg
+                    ></s>
+                    <svg class="churn__seta" viewBox="0 0 57 42" aria-hidden="true">
+                      <path
+                        d="M3 21h48M34 4l18 17-18 17"
+                        fill="none"
+                        stroke="#181612"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <strong class="churn__depois" id="churn-num">10%</strong>
+                  </div>
+                  <p>de churn na Whats Agenda</p>
+                </div>
+                <p class="titulo titulo--29 l-coord" style="--x: 291; --y: 733; --w: 560">
+                  De cada 10 clientes, 4 iam embora. <span id="agora-1">Agora, 1.</span>
+                </p>
+                <p class="resultados__nota l-coord" style="--x: 846; --y: 731; --w: 300">
+                  <span>antes, também vazias</span>
+                </p>
+                <div class="resultados__piso l-coord u-so-largo" style="--x: 0; --y: 994; --w: 1440; --h: 10"></div>
+                <div
+                  class="cadeiras l-coord"
+                  id="cadeiras"
+                  style="--x: 291; --y: 814; --w: 903; --h: 181"
+                  role="img"
+                  aria-label="Dez cadeiras de salão: nove ocupadas e uma vazia"
+                >
+                  <div class="cadeira" style="--cx: 1.3">
+                    <img class="cadeira__foto" src="img/cadeira-vazia.webp" alt="" />
+                    <img class="cadeira__foto cadeira__gente" src="img/cliente-1.webp" alt="" />
+                  </div>
+                  <div class="cadeira" style="--cx: 91.3">
+                    <img class="cadeira__foto" src="img/cadeira-vazia.webp" alt="" />
+                    <img class="cadeira__foto cadeira__gente" src="img/cliente-2.webp" alt="" />
+                  </div>
+                  <div class="cadeira" style="--cx: 182">
+                    <img class="cadeira__foto" src="img/cadeira-vazia.webp" alt="" />
+                    <img class="cadeira__foto cadeira__gente" src="img/cliente-3.webp" alt="" />
+                  </div>
+                  <div class="cadeira" style="--cx: 271.9">
+                    <img class="cadeira__foto" src="img/cadeira-vazia.webp" alt="" />
+                    <img class="cadeira__foto cadeira__gente" src="img/cliente-4.webp" alt="" />
+                  </div>
+                  <div class="cadeira" style="--cx: 362.5">
+                    <img class="cadeira__foto" src="img/cadeira-vazia.webp" alt="" />
+                    <img class="cadeira__foto cadeira__gente" src="img/cliente-5.webp" alt="" />
+                  </div>
+                  <div class="cadeira" style="--cx: 452.7">
+                    <img class="cadeira__foto" src="img/cadeira-vazia.webp" alt="" />
+                    <img class="cadeira__foto cadeira__gente" src="img/cliente-6.webp" alt="" />
+                  </div>
+                  <div class="cadeira cadeira--volta" style="--cx: 543.5">
+                    <img class="cadeira__foto" src="img/cadeira-vazia.webp" alt="" />
+                    <img class="cadeira__foto cadeira__gente" src="img/cliente-7.webp" alt="" />
+                  </div>
+                  <div class="cadeira cadeira--volta" style="--cx: 633.5">
+                    <img class="cadeira__foto" src="img/cadeira-vazia.webp" alt="" />
+                    <img class="cadeira__foto cadeira__gente" src="img/cliente-8.webp" alt="" />
+                  </div>
+                  <div class="cadeira cadeira--volta" style="--cx: 722.7">
+                    <img class="cadeira__foto" src="img/cadeira-vazia.webp" alt="" />
+                    <img class="cadeira__foto cadeira__gente" src="img/cliente-9.webp" alt="" />
+                  </div>
+                  <div class="cadeira" style="--cx: 814.5">
+                    <img class="cadeira__foto" src="img/cadeira-vazia.webp" alt="" />
+                  </div>
+                </div>
+                <blockquote class="titulo titulo--44 l-coord u-centro" style="--x: 291; --y: 1088; --w: 856">
+                  “Inspirando, melhorando, dando opiniões, realmente ali uma <em>consultoria do meu negócio.</em>”
+                </blockquote>
+                <p class="texto texto--16 l-coord" style="--x: 428; --y: 1222; --w: 340">
+                  Marcos Pamplona · Founder da Whats Agenda
+                </p>
+                <button class="link l-coord" data-carta="negocio" style="--x: 809; --y: 1223">
+                  O que mudou no negócio?
+                </button>
+                <a class="link l-coord" href="#whats" style="--x: 1020; --y: 1223">Ver antes e depois</a>
+              </div>
+            </section>
+            <section
+              class="l-secao l-secao--trilha-direita prioridade"
+              id="prioridade"
+              data-tema="creme"
+              style="--alt: 1552.8"
+              aria-label="01 Prioridade de produto"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <img
+                  class="placa-madeira l-coord arte u-so-largo"
+                  src="img/placa-madeira.webp"
+                  alt=""
+                  width="115.5"
+                  height="111.5"
+                  style="--x: 1021; --y: -13.4; --w: 115.5; --h: 111.5"
+                  draggable="false"
+                />
+                <h2 class="titulo titulo--78 l-coord" style="--x: 292; --y: 270; --w: 849">
+                  Refazer o onboarding ou recuperar pagamentos?
+                </h2>
+                <p class="texto texto--21 l-coord" style="--x: 292; --y: 454; --w: 620">
+                  O número de trials dobrou. As assinaturas empacaram. E todo mês você perde clientes por falha no
+                  cartão. Por onde começar?
+                </p>
+                <div class="duelo l-coord" id="duelo" style="--x: 245; --y: 600; --w: 949; --h: 390">
+                  <div class="duelo__valor duelo__valor--a">
+                    <b class="duelo__receita" id="receita-A">R$ 40.000</b> <span>a mais por mês</span>
+                  </div>
+                  <div class="duelo__valor duelo__valor--b">
+                    <b class="duelo__receita" id="receita-B">R$ 18.000</b> <span>a mais por mês</span>
+                  </div>
+                  <div class="pote pote--a">
+                    <img class="pote__tigela" src="img/tigela-grande.webp" alt="" />
+                    <b class="pote__nome">Onboarding</b>
+                  </div>
+                  <div class="pote pote--b">
+                    <img class="pote__tigela" src="img/tigela-pequena.webp" alt="" />
+                    <b class="pote__nome">Pagamentos</b>
+                  </div>
+                  <span class="duelo__cao" id="cao-fome">
+                    <span class="sprite sprite--cheio" data-sprite="cao-fome"> <i class="sprite__quadros"> </i> </span>
+                    <span class="duelo__caminhada sprite sprite--cheio" data-sprite="cao-anda">
+                      <i class="sprite__quadros"> </i>
+                    </span>
+                  </span>
+                  <div class="regua" id="regua"></div>
+                  <p class="duelo__legenda">Cada casa é uma semana de engenharia.</p>
+                </div>
+                <svg
+                  class="seta-resposta l-coord u-so-largo"
+                  viewBox="0 0 80 175"
+                  style="--x: 1004; --y: 956; --w: 80; --h: 175"
+                  aria-hidden="true"
+                >
+                  <path class="seta-resposta__traco" id="seta-resposta" pathLength="1" d="M64 5C112 104 48 149 6 149" />
+                  <path class="seta-resposta__traco" id="seta-ponta" d="M24 131 5 149l19 18" />
+                </svg>
+                <p
+                  class="prioridade__resposta titulo titulo--78 l-coord"
+                  id="resposta"
+                  style="--x: 291; --y: 1058; --w: 700"
+                  aria-live="polite"
+                >
+                  Pagamentos primeiro.
+                </p>
+                <p class="texto texto--24 l-coord u-forte" id="resposta-sub" style="--x: 291; --y: 1158; --w: 560">
+                  R$ 24.000 a mais em 9 semanas
+                </p>
+                <button class="prioridade__troca link l-coord" id="troca-cenario" style="--x: 291; --y: 1219">
+                  E se recuperar pagamentos levar 4 semanas?
+                </button>
+                <button class="link l-coord" data-carta="comparamos" style="--x: 678; --y: 1219">
+                  Como comparamos
+                </button>
+                <button
+                  class="sineta l-coord u-so-largo"
+                  style="--x: 317.7; --y: 1312.5; --w: 117.9; --h: 101.4"
+                  aria-label="Tocar o sino"
+                >
+                  <img class="sineta__desenho" src="img/sineta.webp" alt="" />
+                </button>
+              </div>
+            </section>
+            <section
+              class="l-secao l-secao--trilha-esquerda metodo"
+              id="metodo"
+              data-tema="amarelo"
+              style="--alt: 1085.8"
+              aria-label="02 Nosso método"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <h2 class="titulo titulo--92 l-coord u-centro" style="--x: 295; --y: 90; --w: 851">
+                  Revenue Centric Design.
+                </h2>
+                <p
+                  class="metodo__motivo texto texto--22 l-coord u-centro"
+                  id="motivo"
+                  style="--x: 420; --y: 225; --w: 600"
+                >
+                  Antes de mudar o produto, a gente descobre o motivo.
+                </p>
+                <div class="maquina l-coord" style="--x: 251.9; --y: 325; --w: 935.1; --h: 760.8">
+                  <span class="maquina__corpo sprite" data-sprite="maquina"> <i class="sprite__quadros"> </i> </span>
+                  <div class="maquina__fenda">
+                    <div class="recibo" id="recibo">
+                      <p class="recibo__titulo">O pagamento falhou.</p>
+                      <p class="titulo recibo__pergunta">Ela queria cancelar?</p>
+                      <fieldset class="recibo__opcoes">
+                        <legend class="u-so-leitor">Ela queria cancelar?</legend>
+                        <label class="recibo__opcao">
+                          <input class="recibo__radio" type="radio" name="motivo" value="cancelar" />
+                          <i class="recibo__caixa"> </i>Queria cancelar</label
+                        >
+                        <label class="recibo__opcao">
+                          <input class="recibo__radio" type="radio" name="motivo" value="cartao" />
+                          <i class="recibo__caixa"> </i>Só precisava trocar o cartão</label
+                        >
+                      </fieldset>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section
+              class="l-secao l-secao--trilha-direita etapas"
+              id="etapas"
+              data-tema="creme"
+              style="--alt: 2611"
+              aria-label="02 Método, cinco etapas"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <img
+                  class="cartao-triste l-coord arte u-so-largo"
+                  src="img/cartao-triste.webp"
+                  alt=""
+                  width="163.2"
+                  height="132"
+                  style="--x: 555; --y: 56.3; --w: 163.2; --h: 132"
+                  draggable="false"
+                />
+                <div class="etapa" data-etapa="1" style="--cor: var(--papel)">
+                  <i
+                    class="etapa__fundo l-coord u-so-largo"
+                    style="--x: 836; --y: 315; --w: 480; --h: 270; --g: -1.4deg"
+                  >
+                  </i>
+                  <b class="etapa__chip u-so-estreito" style="--cor: var(--azul)">Economics</b>
+                  <h3 class="titulo titulo--62 l-coord" style="--x: 247; --y: 322; --w: 430">
+                    Quanto dá<br />pra recuperar?
+                  </h3>
+                  <p class="texto texto--18 l-coord" style="--x: 247; --y: 477; --w: 421">
+                    Somamos as cobranças recusadas e descontamos o que o sistema já recupera sozinho. É o teto da
+                    oportunidade.
+                  </p>
+                  <div class="ima l-coord" id="ima" style="--x: 869; --y: 220; --w: 518; --h: 351">
+                    <span class="sprite sprite--cheio" data-sprite="ima"> <i class="sprite__quadros"> </i> </span>
+                  </div>
+                </div>
+                <div class="etapa" data-etapa="2" style="--cor: var(--azul)">
+                  <i
+                    class="etapa__fundo l-coord u-so-largo"
+                    style="--x: 120; --y: 809; --w: 480; --h: 270; --g: 1.4deg"
+                  >
+                  </i>
+                  <b class="etapa__chip u-so-estreito" style="--cor: var(--lima)">Behavior</b>
+                  <h3 class="titulo titulo--62 l-coord" style="--x: 831.5; --y: 755.5; --w: 430">
+                    Onde o<br />cliente para?
+                  </h3>
+                  <p class="texto texto--18 l-coord" style="--x: 831.5; --y: 910.5; --w: 363">
+                    Quantos abrem o aviso, tentam trocar o cartão e conseguem pagar? Cruzamos esses passos com os
+                    registros de cobrança.
+                  </p>
+                  <span
+                    class="etapa__arte l-coord arte sprite"
+                    data-sprite="binoculo"
+                    style="--x: 229; --y: 710.5; --w: 262; --h: 354.5"
+                  >
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                </div>
+                <div class="etapa" data-etapa="3" style="--cor: var(--rosa)">
+                  <i
+                    class="etapa__fundo l-coord u-so-largo"
+                    style="--x: 836; --y: 1291; --w: 480; --h: 270; --g: -1.4deg"
+                  >
+                  </i>
+                  <b class="etapa__chip u-so-estreito" style="--cor: var(--rosa)">Psychology</b>
+                  <h3 class="titulo titulo--62 l-coord" style="--x: 250; --y: 1288.2; --w: 430">
+                    Por que<br />ele desiste?
+                  </h3>
+                  <p class="texto texto--18 l-coord" style="--x: 250; --y: 1443.2; --w: 370">
+                    Perguntamos a quem recebeu o aviso. Parecia golpe? Ficou claro que a assinatura ia parar?
+                  </p>
+                  <span
+                    class="etapa__arte l-coord arte sprite"
+                    data-sprite="terapia"
+                    style="--x: 856; --y: 1262.4; --w: 440; --h: 284.6"
+                  >
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                </div>
+                <div class="etapa" data-etapa="4" style="--cor: var(--amarelo)">
+                  <i
+                    class="etapa__fundo l-coord u-so-largo"
+                    style="--x: 120; --y: 1786; --w: 480; --h: 270; --g: 1.4deg"
+                  >
+                  </i>
+                  <b class="etapa__chip u-so-estreito" style="--cor: var(--amarelo)">Design</b>
+                  <h3 class="titulo titulo--62 l-coord" style="--x: 838; --y: 1763; --w: 430">
+                    O que vale<br />testar?
+                  </h3>
+                  <p class="texto texto--18 l-coord" style="--x: 838; --y: 1918; --w: 356">
+                    Desenhamos um aviso dentro do produto. Ele mostra a cobrança pendente e leva direto à troca do
+                    cartão.
+                  </p>
+                  <span
+                    class="etapa__arte l-coord arte sprite"
+                    data-sprite="quadro"
+                    style="--x: 148; --y: 1747.3; --w: 424; --h: 294.7"
+                  >
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                </div>
+                <div class="etapa" data-etapa="5" style="--cor: var(--lima)">
+                  <i
+                    class="etapa__fundo l-coord u-so-largo"
+                    style="--x: 836; --y: 2334; --w: 480; --h: 270; --g: -1.4deg"
+                  >
+                  </i>
+                  <b class="etapa__chip u-so-estreito" style="--cor: var(--laranja)">Evidence</b>
+                  <h3 class="titulo titulo--62 l-coord" style="--x: 245; --y: 2247; --w: 430">
+                    Entrou mais<br />dinheiro?
+                  </h3>
+                  <p class="texto texto--18 l-coord" style="--x: 245; --y: 2402; --w: 395">
+                    Comparamos o valor recuperado com e sem o novo aviso, no mesmo prazo. Depois, conferimos quantos
+                    clientes seguem pagando.
+                  </p>
+                  <span
+                    class="etapa__arte l-coord arte sprite"
+                    data-sprite="cientista"
+                    style="--x: 856; --y: 2247.7; --w: 440; --h: 342.3"
+                  >
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                </div>
+              </div>
+            </section>
+            <section
+              class="l-secao l-secao--trilha-esquerda zero"
+              id="zero"
+              data-tema="creme"
+              style="--alt: 689"
+              aria-label="02 Método, receita recuperada"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <p class="zero__antecipou titulo titulo--40 l-coord u-centro" style="--x: 347.5; --y: 227.3; --w: 238">
+                  Se o cliente ia pagar amanhã, você antecipou o pagamento em um dia.
+                </p>
+                <p class="zero__pergunta titulo l-coord" style="--x: 820.9; --y: 195.5; --w: 362">
+                  Receita recuperada?
+                </p>
+                <p class="zero__numero titulo titulo--184 l-coord" id="zero-num" style="--x: 820.9; --y: 245; --w: 380">
+                  Zero.
+                </p>
+                <div class="carteira l-coord" id="carteira" style="--x: 885; --y: 418; --w: 214; --h: 313">
+                  <span class="carteira__couro sprite" data-sprite="carteira"> <i class="sprite__quadros"> </i> </span>
+                </div>
+              </div>
+            </section>
+            <section
+              class="l-secao l-secao--trilha-direita whats"
+              id="whats"
+              data-tema="azul"
+              style="--alt: 1165"
+              aria-label="03 Whats Agenda"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <div class="calendario l-coord u-so-largo" style="--x: 288; --y: 28.2">
+                  <svg width="146" height="141" viewBox="0 0 146 141" overflow="visible" aria-hidden="true">
+                    <use href="img/calendario.svg#desenho" />
+                  </svg>
+                </div>
+                <h2 class="titulo titulo--66 l-coord" style="--x: 288; --y: 306; --w: 420">
+                  A agenda que o salão quer é a agenda cheia.
+                </h2>
+                <p class="texto texto--18 l-coord" style="--x: 838; --y: 306; --w: 311">
+                  Olha a primeira tela. Antes, a Whats Agenda falava de quem tinha criado o sistema. Depois, passou a
+                  mostrar o que o salão podia ganhar com ele.
+                </p>
+                <button class="link l-coord" data-carta="depoimento-marcos" style="--x: 838; --y: 442">
+                  Ver depoimento do Marcos
+                </button>
+                <div
+                  class="comparador l-coord"
+                  id="comparador"
+                  style="--x: 293; --y: 565; --w: 854; --h: 533; --corte: 66%"
+                >
+                  <div class="tela tela--antes">
+                    <div class="tela__barra">
+                      <i class="tela__bolinha"> </i> <i class="tela__bolinha"> </i> <i class="tela__bolinha"> </i>
+                    </div>
+                    <div class="tela__conteudo">
+                      <span class="tela__osso tela__osso--1"> </span> <span class="tela__osso tela__osso--2"> </span>
+                      <span class="tela__osso tela__osso--3"> </span>
+                      <span class="tela__botao tela__botao--apagado">Iniciar uma experiência</span>
+                    </div>
+                    <div class="tela__imagem">
+                      <span class="tela__retrato">
+                        <svg class="tela__pessoa" viewBox="0 0 80 80" aria-hidden="true">
+                          <circle cx="40" cy="30" r="15" />
+                          <path d="M10 78c2-22 14-30 30-30s28 8 30 30" />
+                        </svg>
+                      </span>
+                    </div>
+                    <p class="tela__legenda">
+                      <b class="tela__momento">Antes</b> Pra começar, o salão precisava descobrir o que significava
+                      “iniciar uma experiência”.
+                    </p>
+                  </div>
+                  <div class="tela tela--depois">
+                    <div class="tela__barra">
+                      <i class="tela__bolinha"> </i> <i class="tela__bolinha"> </i> <i class="tela__bolinha"> </i>
+                    </div>
+                    <div class="tela__conteudo">
+                      <div class="agenda" id="agenda"></div>
+                      <span class="tela__botao">Cadastrar</span>
+                    </div>
+                    <div class="tela__imagem"><img class="tela__foto" src="img/cliente-1.webp" alt="" /></div>
+                    <p class="tela__legenda">
+                      <b class="tela__momento">Depois</b> Agora, a página mostra uma profissional que usa o produto e
+                      convida o salão a se cadastrar.
+                    </p>
+                  </div>
+                  <span class="comparador__aviso">Esboço. Aqui entram as telas reais.</span>
+                  <div class="comparador__fio"></div>
+                  <input
+                    class="controle comparador__controle"
+                    type="range"
+                    id="corte"
+                    min="0"
+                    max="100"
+                    value="66"
+                    aria-label="Comparar antes e depois"
+                  />
+                  <span class="comparador__pega" aria-hidden="true">‹ ›</span>
+                </div>
+              </div>
+            </section>
+            <section
+              class="l-secao l-secao--trilha-esquerda ativacao"
+              id="ativacao"
+              data-tema="azul"
+              style="--alt: 1463"
+              aria-label="04 Ativação"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <svg
+                  class="atalho l-coord u-so-largo"
+                  style="--x: 291; --y: 51; --w: 791; --h: 166"
+                  viewBox="0 0 791 166"
+                  aria-hidden="true"
+                >
+                  <path class="atalho__caminho" id="atalho" d="M0 95.9C177.9 -41.8 612.7 -41.8 790.6 165.8" />
+                  <path id="atalho-t" d="M0 77C177.9 -60.7 612.7 -60.7 790.6 146.900" fill="none" />
+                  <text class="nota-mao">
+                    <textPath href="#atalho-t" startOffset="50%" text-anchor="middle">
+                      Atalho: cobrança primeiro
+                    </textPath>
+                  </text>
+                </svg>
+                <div class="balao l-coord" style="--x: 665; --y: 360.8; --w: 270; --h: 92">
+                  <svg class="balao__fundo" viewBox="0 0 270 92" aria-hidden="true">
+                    <path
+                      d="M22 2H222C235.3 2 242 8.7 242 22V46L266 68L242 66V70C242 83.3 235.3 90 222 90H22C8.7 90 2 83.3 2 70V22C2 8.7 8.7 2 22 2Z"
+                      fill="#faf7f2"
+                    />
+                  </svg>
+                  <p class="balao__fala">“Clica ali. Essa parte pode pular.”</p>
+                </div>
+                <div class="caminhos l-coord" id="sim-ativacao" style="--x: 296; --y: 499.8; --w: 853; --h: 560.9">
+                  <div class="caminhos__texto">
+                    <h2 class="caminhos__chamada titulo">
+                      Seu produto<br />é fácil<br />de usar.<br />
+                      <em>Com você<br />do lado.</em>
+                    </h2>
+                    <p class="caminhos__apoio">
+                      Na demo, o cliente envia a primeira cobrança. Sozinho, desiste na terceira tela do cadastro.
+                    </p>
+                    <button class="link link--menor" data-carta="testariamos">O que testaríamos</button>
+                  </div>
+                  <div class="caminhos__simulador">
+                    <p class="u-forte">Teste os dois caminhos.</p>
+                    <div class="caminhos__abas" role="group" aria-label="Caminho">
+                      <button class="caminhos__aba" data-modo="cadastro" aria-pressed="true">Cadastro primeiro</button>
+                      <button class="caminhos__aba" data-modo="cobranca" aria-pressed="false">Cobrança primeiro</button>
+                    </div>
+                    <div class="caminhos__progresso" id="caminhos-progresso"></div>
+                    <div class="caminhos__corpo" id="caminhos-corpo" aria-live="polite"></div>
+                    <p class="caminhos__nota legenda">Simulação com dados fictícios. Nenhuma cobrança real.</p>
+                  </div>
+                </div>
+                <button
+                  class="cao-aponta l-coord arte"
+                  aria-label="Cutucar o cachorro"
+                  style="--x: 910; --y: 337.8; --w: 177; --h: 256"
+                >
+                  <span class="cao-aponta__feliz sprite sprite--cheio" data-sprite="cao-aponta">
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                  <span class="cao-aponta__bravo sprite sprite--cheio" data-sprite="cao-bravo">
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                </button>
+                <div class="ticket l-coord u-so-largo" style="--x: 290; --y: 1212.3">
+                  <svg width="186" height="134" viewBox="0 0 186 134" overflow="visible" aria-hidden="true">
+                    <use href="img/ingresso.svg#desenho" />
+                  </svg>
+                </div>
+              </div>
+            </section>
+            <section
+              class="l-secao l-secao--trilha-direita anual"
+              id="anual"
+              data-tema="escuro"
+              style="--alt: 956"
+              aria-label="05 RealOficial, plano anual"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <img
+                  class="l-coord arte u-so-largo"
+                  src="img/moedas.webp"
+                  alt=""
+                  width="81"
+                  height="99"
+                  style="--x: 118; --y: 759; --w: 81; --h: 99"
+                  draggable="false"
+                />
+                <h2 class="titulo titulo--94 l-coord" style="--x: 357; --y: 85; --w: 720">
+                  Dois meses<br />grátis. Pra quem?
+                </h2>
+                <p class="texto texto--21 l-coord" style="--x: 357; --y: 311; --w: 350">
+                  Na RealOficial, revimos o preço e a forma de apresentar o plano anual.
+                </p>
+                <p class="texto texto--21 l-coord u-forte" style="--x: 357; --y: 390; --w: 350">
+                  E no seu produto? Quanto tempo o cliente ficaria no mensal?
+                </p>
+                <p
+                  class="anual__diferenca titulo titulo--88 l-coord"
+                  id="anual-dif"
+                  style="--x: 357; --y: 479; --w: 420"
+                  aria-live="polite"
+                >
+                  + R$ 480
+                </p>
+                <p class="texto texto--21 l-coord" id="anual-msg" style="--x: 357; --y: 601; --w: 385">
+                  no anual. Você troca R$ 720 em 6 meses por R$ 1.200 hoje.
+                </p>
+                <figure class="bilhete l-coord" style="--x: 357; --y: 691; --w: 365; --h: 190">
+                  <blockquote class="bilhete__citacao">“Tem o pré-Richard e pós-Richard do RealOficial.”</blockquote>
+                  <figcaption class="bilhete__autor"><b class="bilhete__nome">Antonio</b> RealOficial</figcaption>
+                  <button class="link link--menor" data-carta="depoimento-antonio">Ver depoimento</button>
+                </figure>
+                <div class="pilhas l-coord" id="pilhas" style="--x: 827; --y: 288; --w: 463; --h: 470">
+                  <div class="pilha" id="pilha-m"></div>
+                  <div class="pilha" id="pilha-a"></div>
+                  <p class="pilhas__plano titulo">Mensal</p>
+                  <p class="pilhas__plano titulo">Anual</p>
+                  <p id="pilha-leg">R$ 720 em 6 meses</p>
+                  <p>R$ 1.200 hoje</p>
+                </div>
+                <div class="anual__controle l-coord" style="--x: 827; --y: 740; --w: 463">
+                  <label class="u-so-leitor" for="meses">Quanto tempo o cliente ficaria no mensal, em meses</label>
+                  <input class="controle controle--claro" type="range" id="meses" min="1" max="12" value="6" />
+                </div>
+                <p class="legenda l-coord" style="--x: 827; --y: 785; --w: 410">
+                  Cada moeda vale R$ 120. A conta supõe adesão ao anual. Valores fictícios, que não são da RealOficial.
+                </p>
+              </div>
+            </section>
+            <section
+              class="l-secao l-secao--trilha-esquerda calculadora"
+              id="calculadora"
+              data-tema="creme"
+              style="--alt: 1274"
+              aria-label="06 Simulador de receita recorrente"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <img
+                  class="l-coord arte u-so-largo"
+                  src="img/ralo.webp"
+                  alt=""
+                  width="93.1"
+                  height="61.6"
+                  style="--x: 238; --y: 73; --w: 93.1; --h: 61.6"
+                  draggable="false"
+                />
+                <img
+                  class="l-coord arte u-so-largo"
+                  src="img/curativo.webp"
+                  alt=""
+                  width="53"
+                  height="53"
+                  style="--x: 1254; --y: 709; --w: 53; --h: 53"
+                  draggable="false"
+                />
+                <h2 class="receita__titulo titulo titulo--66 l-coord" style="--x: 291; --y: 268; --w: 470">
+                  Quanto do seu crescimento vai embora todo mês?
+                </h2>
+                <div class="receita__painel l-coord" id="calc" style="--x: 251; --y: 500; --w: 488">
+                  <div class="receita__campo">
+                    <label class="receita__rotulo" for="c-churn">Churn mensal</label>
+                    <output class="receita__valor" id="o-churn">3%</output>
+                    <input
+                      class="controle receita__controle"
+                      type="range"
+                      id="c-churn"
+                      min="0"
+                      max="10"
+                      step="0.5"
+                      value="3"
+                    />
+                  </div>
+                  <div class="receita__campo">
+                    <label class="receita__rotulo" for="c-red">Redução relativa do churn</label>
+                    <output class="receita__valor" id="o-red">30%</output>
+                    <input
+                      class="controle receita__controle"
+                      type="range"
+                      id="c-red"
+                      min="0"
+                      max="80"
+                      step="5"
+                      value="30"
+                    />
+                  </div>
+                  <div class="receita__campo">
+                    <label class="receita__rotulo" for="c-conv">Conversão simulada</label>
+                    <output class="receita__valor" id="o-conv">2,5%</output>
+                    <input
+                      class="controle receita__controle"
+                      type="range"
+                      id="c-conv"
+                      min="2"
+                      max="4"
+                      step="0.1"
+                      value="2.5"
+                    />
+                  </div>
+                  <p class="receita__legenda">Receita adicional em 12 meses</p>
+                  <p class="titulo receita__total" id="o-total" aria-live="polite">R$ 474.824</p>
+                  <button class="link receita__ajuste" data-carta="simulador">Usar os números do meu SaaS</button>
+                </div>
+                <div
+                  class="balde l-coord"
+                  id="balde"
+                  style="--x: 709; --y: 334; --w: 550.9; --h: 642.2"
+                  role="img"
+                  aria-label="Um balde furado: a água entra pela torneira e vaza pelos furos"
+                >
+                  <span class="sprite sprite--cheio" data-sprite="poca"> <i class="sprite__quadros"> </i> </span>
+                  <span class="sprite sprite--cheio" id="balde-rosto" data-sprite="balde">
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                  <span class="balde__fio sprite sprite--cheio" id="fio-e" data-sprite="fio-e">
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                  <span class="sprite sprite--cheio" id="fio-d" data-sprite="fio-d">
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                  <span class="sprite sprite--cheio" data-sprite="torneira"> <i class="sprite__quadros"> </i> </span>
+                  <canvas class="balde__gotas" id="gotas"> </canvas>
+                  <img class="balde__curativo" style="--bx: 347; --by: 386; --br: 0" src="img/curativo.webp" alt="" />
+                  <img class="balde__curativo" style="--bx: 300; --by: 478; --br: 18" src="img/curativo.webp" alt="" />
+                  <img class="balde__curativo" style="--bx: 128; --by: 362; --br: -24" src="img/curativo.webp" alt="" />
+                </div>
+              </div>
+            </section>
+            <section
+              class="l-secao mrr"
+              id="mrr"
+              data-tema="escuro"
+              style="--alt: 1112.8"
+              aria-label="06 Evolução do MRR"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <p class="texto texto--18 l-coord u-forte" style="--x: 291; --y: 96; --w: 300">
+                  MRR adicional no mês 12
+                </p>
+                <p class="mrr__numero titulo titulo--112 l-coord" id="mrr-num" style="--x: 291; --y: 120; --w: 640">
+                  +R$ 75.792
+                </p>
+                <p class="texto texto--18 l-coord" style="--x: 291; --y: 252; --w: 320">
+                  De <span id="mrr-de">R$ 479.589</span> no cenário atual para <span id="mrr-para">R$ 555.381</span> com
+                  melhorias.
+                </p>
+                <div class="escada l-coord" id="escada" style="--x: 294; --y: 322; --w: 852; --h: 330">
+                  <span class="escada__cao" id="cao-bandeira">
+                    <span class="escada__parado sprite sprite--cheio" data-sprite="cao-bandeira">
+                      <i class="sprite__quadros"> </i>
+                    </span>
+                    <span class="escada__salto sprite sprite--cheio" data-sprite="cao-salta">
+                      <i class="sprite__quadros"> </i>
+                    </span>
+                  </span>
+                </div>
+                <p class="texto texto--16 l-coord" style="--x: 291; --y: 670; --w: 640">
+                  Cada degrau é a receita a mais daquele mês. Somados, <span id="mrr-soma">R$ 474.824</span> em 12
+                  meses.
+                </p>
+                <p class="titulo titulo--48 l-coord" style="--x: 291; --y: 786; --w: 690">
+                  Fazer essa conta é fácil. Descobrir o que precisa mudar no produto pra ela acontecer é outra história.
+                </p>
+                <a class="btn btn--primario l-coord" href="#diagnostico" style="--x: 291; --y: 970"
+                  >Agendar diagnóstico gratuito
+                  <svg class="btn__seta" viewBox="0 0 14 14" aria-hidden="true">
+                    <use href="img/simbolos.svg#seta" /></svg
+                ></a>
+                <button class="link l-coord" id="baixar" style="--x: 609.4; --y: 985.5">Baixar minha simulação</button>
+              </div>
+            </section>
+            <section
+              class="l-secao l-secao--trilha-esquerda looe"
+              id="looe"
+              data-tema="azul"
+              style="--alt: 1402.6"
+              aria-label="07 Pesquisa de produto"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <p class="texto texto--16 l-coord u-forte" style="--x: 291; --y: 284; --w: 340">
+                  Looe · Produto do zero · Pré-lançamento
+                </p>
+                <h2 class="titulo titulo--90 l-coord" style="--x: 291; --y: 314; --w: 760">
+                  Por que o saque veio antes do checkout?
+                </h2>
+                <div class="pista l-coord" id="pista" style="--x: 291; --y: 575; --w: 858; --h: 349">
+                  <div class="pista__chao"></div>
+                  <span class="pista__carrinho sprite" data-sprite="carrinho"> <i class="sprite__quadros"> </i> </span>
+                  <span class="pista__caixa sprite" data-sprite="atm"> <i class="sprite__quadros"> </i> </span>
+                </div>
+                <h3 class="titulo titulo--34 l-coord" id="lugar-2" style="--x: 291; --y: 960; --w: 240">
+                  2º&nbsp; Checkout
+                </h3>
+                <p class="texto texto--18 l-coord" style="--x: 291; --y: 1011; --w: 262">
+                  Mapeamos 32 plataformas. A promessa mais comum era vender mais.
+                </p>
+                <h3 class="titulo titulo--34 l-coord" id="lugar-1" style="--x: 698; --y: 960; --w: 240">
+                  1º&nbsp; Saque
+                </h3>
+                <p class="texto texto--18 l-coord" style="--x: 698; --y: 1011; --w: 451">
+                  O produtor que a Looe queria atrair já comprava tráfego. Queria saber quando dava pra reinvestir o
+                  dinheiro da venda de hoje.
+                </p>
+                <p class="texto texto--18 l-coord u-forte" style="--x: 698; --y: 1104; --w: 300">
+                  Começamos pela tela de saque.
+                </p>
+                <button class="link l-coord" data-carta="looe" style="--x: 698; --y: 1145">
+                  E o que faria esse cliente ficar?
+                </button>
+              </div>
+            </section>
+            <section
+              class="l-secao depoimentos"
+              id="depoimentos"
+              data-tema="escuro"
+              style="--alt: 885"
+              aria-label="Depoimentos"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <img
+                  class="nuvem l-coord arte u-so-largo"
+                  src="img/nuvem.webp"
+                  alt=""
+                  style="--x: 100.8; --y: 156; --w: 157.8; --h: 111"
+                />
+                <img
+                  class="nuvem l-coord arte u-so-largo"
+                  src="img/nuvem.webp"
+                  alt=""
+                  style="--x: 1209.8; --y: 218; --w: 114.9; --h: 81"
+                />
+                <h2 class="titulo titulo--95 l-coord u-centro" style="--x: 340; --y: 103.6; --w: 760">
+                  Como é trabalhar com a Pavlov?
+                </h2>
+                <div class="varal l-coord" id="varal" style="--x: 0; --y: 285; --w: 1440; --h: 520">
+                  <div class="varal__fio">
+                    <svg class="varal__corda" viewBox="0 0 3400 120" preserveAspectRatio="none" aria-hidden="true">
+                      <path
+                        d="M0 40C500 100 900 100 1300 70S2100 20 2600 60S3200 90 3400 80"
+                        fill="none"
+                        stroke="#faf7f2"
+                        stroke-width="5"
+                      />
+                    </svg>
+                    <article class="varal__peca roupa roupa--rosa" style="--x: 55; --y: 96; --r: 4">
+                      <img class="roupa__prendedor roupa__prendedor--esquerda" src="img/prendedor.webp" alt="" />
+                      <img class="roupa__prendedor roupa__prendedor--direita" src="img/prendedor.webp" alt="" />
+                      <button
+                        class="roupa__video"
+                        data-carta="depoimento-marcos"
+                        aria-label="Ver depoimento de Marcos Pamplona · Whats Agenda"
+                      >
+                        <span class="roupa__tocar" aria-hidden="true"> </span>
+                      </button>
+                      <blockquote class="roupa__citacao">
+                        “Nas nossas reuniões a gente debatia sobre o negócio em si, tá?”
+                      </blockquote>
+                      <p class="roupa__autor">Marcos Pamplona · Whats Agenda</p>
+                    </article>
+                    <img
+                      class="varal__peca varal__enfeite"
+                      src="img/meia.webp"
+                      alt=""
+                      style="--x: 462; --y: 112; --r: 3; --w: 85"
+                    />
+                    <article class="varal__peca roupa roupa--amarelo" style="--x: 600; --y: 108; --r: -1">
+                      <img class="roupa__prendedor roupa__prendedor--esquerda" src="img/prendedor.webp" alt="" />
+                      <img class="roupa__prendedor roupa__prendedor--direita" src="img/prendedor.webp" alt="" />
+                      <button
+                        class="roupa__video"
+                        data-carta="depoimento-daniel"
+                        aria-label="Ver depoimento de Daniel Limae · AbacatePay"
+                      >
+                        <span class="roupa__tocar" aria-hidden="true"> </span>
+                      </button>
+                      <blockquote class="roupa__citacao">
+                        “Esses caras são bizarros em onboarding e em checkout também…”
+                      </blockquote>
+                      <p class="roupa__autor">Daniel Limae · AbacatePay</p>
+                    </article>
+                    <span
+                      class="varal__peca varal__enfeite sprite"
+                      data-sprite="cao-varal"
+                      style="--x: 1000; --y: 72; --r: -1; --w: 285"
+                    >
+                      <i class="sprite__quadros"> </i>
+                    </span>
+                    <article class="varal__peca roupa roupa--lima" style="--x: 1330; --y: 86; --r: -2">
+                      <img class="roupa__prendedor roupa__prendedor--esquerda" src="img/prendedor.webp" alt="" />
+                      <img class="roupa__prendedor roupa__prendedor--direita" src="img/prendedor.webp" alt="" />
+                      <button
+                        class="roupa__video"
+                        data-carta="depoimento-antonio"
+                        aria-label="Ver depoimento de Antonio · RealOficial"
+                      >
+                        <span class="roupa__tocar" aria-hidden="true"> </span>
+                      </button>
+                      <blockquote class="roupa__citacao">
+                        “Não adianta você ter um software bom se você não tiver uma interface boa…”
+                      </blockquote>
+                      <p class="roupa__autor">Antonio · RealOficial</p>
+                    </article>
+                    <img
+                      class="varal__peca varal__enfeite"
+                      src="img/meia.webp"
+                      alt=""
+                      style="--x: 1742; --y: 64; --r: -6; --w: 85"
+                    />
+                    <article class="varal__peca roupa roupa--azul" style="--x: 1880; --y: 56; --r: 2">
+                      <img class="roupa__prendedor roupa__prendedor--esquerda" src="img/prendedor.webp" alt="" />
+                      <img class="roupa__prendedor roupa__prendedor--direita" src="img/prendedor.webp" alt="" />
+                      <button
+                        class="roupa__video"
+                        data-carta="depoimento-gabriel"
+                        aria-label="Ver depoimento de Gabriel Packer · Founder do Visor"
+                      >
+                        <span class="roupa__tocar" aria-hidden="true"> </span>
+                      </button>
+                      <blockquote class="roupa__citacao">
+                        “A gente tem tido entregas consistentes toda semana.”
+                      </blockquote>
+                      <p class="roupa__autor">Gabriel Packer · Founder do Visor</p>
+                    </article>
+                    <article class="varal__peca roupa roupa--vaga" style="--x: 2310; --y: 66; --r: -2">
+                      <img class="roupa__prendedor roupa__prendedor--esquerda" src="img/prendedor.webp" alt="" />
+                      <img class="roupa__prendedor roupa__prendedor--direita" src="img/prendedor.webp" alt="" />
+                      <p class="roupa__autor">Espaço do 5º vídeo</p>
+                    </article>
+                    <article class="varal__peca roupa roupa--vaga" style="--x: 2720; --y: 84; --r: 2">
+                      <img class="roupa__prendedor roupa__prendedor--esquerda" src="img/prendedor.webp" alt="" />
+                      <img class="roupa__prendedor roupa__prendedor--direita" src="img/prendedor.webp" alt="" />
+                      <p class="roupa__autor">Espaço do 6º vídeo</p>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section
+              class="l-secao l-secao--trilha-direita oficina"
+              id="oficina"
+              data-tema="creme"
+              style="--alt: 1308"
+              aria-label="08 De founder pra founder"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <div class="frota l-coord" style="--x: 0; --y: 781; --w: 1440; --h: 246" aria-hidden="true">
+                  <div class="frota__fila">
+                    <img class="frota__carro" src="img/carro-amarelo.webp" alt="" />
+                    <img class="frota__carro" src="img/carro-rosa.webp" alt="" />
+                    <img class="frota__carro" src="img/carro-verde.webp" alt="" />
+                    <img class="frota__carro" src="img/carro-azul.webp" alt="" />
+                    <img class="frota__carro" src="img/carro-amarelo.webp" alt="" />
+                    <img class="frota__carro" src="img/carro-rosa.webp" alt="" />
+                    <img class="frota__carro" src="img/carro-verde.webp" alt="" />
+                    <img class="frota__carro" src="img/carro-azul.webp" alt="" />
+                  </div>
+                </div>
+                <span
+                  class="carrinho l-coord arte u-so-largo"
+                  id="carro"
+                  style="--x: 0; --y: 0; --w: 144; --h: 115"
+                  aria-hidden="true"
+                >
+                  <img class="carrinho__desenho" src="img/carro-azul.webp" alt="" draggable="false" />
+                  <i class="carrinho__roda carrinho__roda--tras"> </i>
+                  <i class="carrinho__roda carrinho__roda--frente"> </i>
+                </span>
+                <h2 class="titulo titulo--66 l-coord" style="--x: 293; --y: 310; --w: 470">
+                  Na oficina, o “Cliente Balcão” tem uma frota.
+                </h2>
+                <p class="texto texto--18 l-coord" style="--x: 293; --y: 546; --w: 398">
+                  Pra orçar as pastilhas de um BMW 320i 2018, o mecânico precisa saber o nome do dono? O sistema exige.
+                  O mecânico digita “Cliente Balcão”. Lá vai mais um carro pra frota.
+                </p>
+                <div class="assinatura l-coord" style="--x: 292; --y: 663">
+                  <i class="assinatura__foto"> </i>
+                  <p class="assinatura__nome"><b>Richard Jesus</b> <br />Pavlov · CEO do RepareCar</p>
+                </div>
+                <button class="link l-coord" data-carta="founder" style="--x: 293; --y: 723">
+                  Outro founder com backlog
+                </button>
+                <span
+                  class="l-coord arte sprite"
+                  data-sprite="oficina"
+                  style="--x: 751; --y: 325.3; --w: 403; --h: 267.2"
+                >
+                  <i class="sprite__quadros"> </i>
+                </span>
+                <div class="chaveiro l-coord" style="--x: 751; --y: 606; --w: 403; --h: 120">
+                  <button class="chave" style="--n: 0" aria-label="Lá vai mais um carro">
+                    <img class="chave__desenho" src="img/chave.webp" alt="" />
+                    <b class="chave__nome">Cliente<br />Balcão</b>
+                  </button>
+                  <button class="chave" style="--n: 1" aria-label="Lá vai mais um carro">
+                    <img class="chave__desenho" src="img/chave.webp" alt="" />
+                    <b class="chave__nome">Cliente<br />Balcão</b>
+                  </button>
+                  <button class="chave" style="--n: 2" aria-label="Lá vai mais um carro">
+                    <img class="chave__desenho" src="img/chave.webp" alt="" />
+                    <b class="chave__nome">Cliente<br />Balcão</b>
+                  </button>
+                  <button class="chave" style="--n: 3" aria-label="Lá vai mais um carro">
+                    <img class="chave__desenho" src="img/chave.webp" alt="" />
+                    <b class="chave__nome">Cliente<br />Balcão</b>
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section
+              class="l-secao l-secao--trilha-esquerda equipe"
+              id="equipe"
+              data-tema="vermelho"
+              style="--alt: 814"
+              aria-label="Time de produto"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <h2 class="titulo titulo--86 l-coord" style="--x: 291; --y: 121.4; --w: 880">
+                  Ser pago por você não significa que precisamos <em>concordar com você.</em>
+                </h2>
+                <p class="texto texto--18 l-coord" style="--x: 291; --y: 470; --w: 350">
+                  Vendas quer outro plano. O suporte quer refazer o cadastro. Engenharia tem espaço pra um dos dois.
+                </p>
+                <h3 class="titulo titulo--34 l-coord" style="--x: 291; --y: 573; --w: 300">
+                  Quanto custa deixar o outro pra depois?
+                </h3>
+                <a class="link l-coord" href="#prioridade" style="--x: 291; --y: 671">Comparar duas prioridades</a>
+                <div class="quebra-cabeca l-coord" id="puzzle" style="--x: 576.2; --y: 446; --w: 582.3; --h: 264.6">
+                  <span class="sprite sprite--cheio" id="puzzle-spr" data-sprite="puzzle">
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                </div>
+              </div>
+            </section>
+            <section
+              class="l-secao l-secao--trilha-direita dias"
+              id="dias"
+              data-tema="azul"
+              style="--alt: 1470"
+              aria-label="Os primeiros 90 dias"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <div class="terra l-coord" style="--x: 0; --y: 955; --w: 1440; --h: 515">
+                  <svg class="terra__grama" viewBox="0 0 2400 34" preserveAspectRatio="none" aria-hidden="true">
+                    <use href="img/grama.svg#desenho" />
+                  </svg>
+                </div>
+                <img
+                  class="nuvem l-coord arte u-so-largo"
+                  src="img/nuvem.webp"
+                  alt=""
+                  style="--x: 41; --y: 326; --w: 105; --h: 74"
+                />
+                <img
+                  class="nuvem l-coord arte u-so-largo"
+                  src="img/nuvem.webp"
+                  alt=""
+                  style="--x: 133; --y: 462; --w: 130; --h: 91"
+                />
+                <h2 class="titulo titulo--57 l-coord" style="--x: 291; --y: 284; --w: 510">
+                  Fechamos. O que acontece na segunda-feira?
+                </h2>
+                <p class="texto texto--19 l-coord u-forte" style="--x: 835; --y: 289; --w: 300">
+                  Contrato inicial · 3 meses
+                </p>
+                <p class="texto texto--19 l-coord" style="--x: 835; --y: 331; --w: 314">
+                  A gente abre o produto com o seu time e olha as próximas entregas. Qual delas custa mais caro adiar?
+                </p>
+                <div class="jardim l-coord" id="jardim" style="--x: 276; --y: 563; --w: 880; --h: 410">
+                  <span class="jardim__peca sprite" data-sprite="sol" style="--x: 232.7; --y: 0; --w: 118.2">
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                  <span
+                    class="jardim__peca jardim__planta sprite"
+                    data-sprite="planta"
+                    style="--x: 189.1; --y: 21.4; --w: 295.6"
+                    data-repouso="13"
+                  >
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                  <span
+                    class="jardim__peca jardim__planta sprite"
+                    data-sprite="planta"
+                    style="--x: 384; --y: 21.4; --w: 295.6"
+                    data-repouso="21"
+                  >
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                  <span
+                    class="jardim__peca jardim__planta sprite"
+                    data-sprite="planta"
+                    style="--x: 583.3; --y: 21.4; --w: 295.6"
+                    data-repouso="30"
+                  >
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                  <span
+                    class="jardim__peca jardim__cachorro sprite"
+                    data-sprite="jardineiro"
+                    style="--x: 0; --y: 99.3; --w: 287.4"
+                  >
+                    <i class="sprite__quadros"> </i>
+                  </span>
+                </div>
+                <ol class="passos">
+                  <li class="passo l-coord" data-passo="1" style="--x: 291; --y: 1008; --w: 268">
+                    <span class="passo__numero">1</span>
+                    <h3 class="titulo titulo--33">Nas primeiras<br />semanas</h3>
+                    <p class="passo__texto">
+                      Comparamos o que os clientes dizem com o que fazem no produto. Você recebe uma lista de
+                      oportunidades com receita estimada, esforço e grau de confiança.
+                    </p>
+                  </li>
+                  <li class="passo l-coord" data-passo="2" style="--x: 586; --y: 1008; --w: 268">
+                    <span class="passo__numero">2</span>
+                    <h3 class="titulo titulo--33">Na primeira<br />entrega</h3>
+                    <p class="passo__texto">
+                      Escolhemos a prioridade com seu time. Engenharia recebe o fluxo, as telas, os eventos pra medir e
+                      o critério pra saber se deu certo.
+                    </p>
+                  </li>
+                  <li class="passo l-coord" data-passo="3" style="--x: 881; --y: 1008; --w: 268">
+                    <span class="passo__numero">3</span>
+                    <h3 class="titulo titulo--33">Depois que a<br />mudança vai ao ar</h3>
+                    <p class="passo__texto">
+                      Comparamos o resultado com a previsão. Com esses dados, decidimos juntos o que manter, ajustar ou
+                      descartar.
+                    </p>
+                  </li>
+                </ol>
+                <p class="dias__resumo texto texto--20 l-coord u-forte" style="--x: 291; --y: 1360; --w: 720">
+                  A Pavlov conversa com seus clientes, analisa os dados e desenha a mudança. Seu time implementa.
+                  Juntos, medimos o efeito na receita.
+                </p>
+              </div>
+            </section>
+            <section
+              class="l-secao diagnostico"
+              id="diagnostico"
+              data-tema="lima"
+              style="--alt: 1089"
+              aria-label="Diagnóstico gratuito"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <p class="texto texto--18 l-coord u-forte" style="--x: 291; --y: 90; --w: 320">
+                  Diagnóstico gratuito · 45 minutos
+                </p>
+                <h2 class="diagnostico__titulo titulo titulo--86 l-coord" style="--x: 291; --y: 131; --w: 440">
+                  Abre o produto. Mostra os números.
+                </h2>
+                <p class="texto texto--18 l-coord" style="--x: 291; --y: 532; --w: 407">
+                  Traga uma decisão que está travando o seu time. Se duas entregas disputam a mesma sprint, a gente
+                  estima quanto custa adiar cada uma. Se faltar dado pra fazer a conta, você sai sabendo o que medir.
+                </p>
+                <p class="titulo titulo--34 l-coord" style="--x: 291; --y: 657; --w: 300">Pode vir sem deck.</p>
+                <div class="sentido l-coord" style="--x: 291; --y: 769; --w: 407">
+                  <h3 class="titulo titulo--30">Pra quem faz sentido</h3>
+                  <p class="sentido__texto texto texto--18">
+                    SaaS, fintechs e outros produtos digitais com clientes pagantes, faturamento a partir de
+                    R$&nbsp;100&nbsp;mil por mês e alguém pra implementar as mudanças.
+                  </p>
+                </div>
+                <div class="portal l-coord" id="portal" style="--x: 827.5; --y: 58; --w: 299.4; --h: 296">
+                  <img class="portal__arco" src="img/arco-chegada.webp" alt="" />
+                  <b class="portal__nome titulo">Chegada</b>
+                </div>
+                <form class="ficha l-coord" id="form" novalidate style="--x: 760; --y: 330; --w: 434; --h: 631"></form>
+              </div>
+            </section>
+            <section
+              class="l-secao perguntas"
+              id="perguntas"
+              data-tema="creme"
+              style="--alt: 1172"
+              aria-label="Perguntas frequentes"
+            >
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <h2 class="titulo titulo--95 l-coord u-centro" style="--x: 240; --y: 74.8; --w: 960">
+                  Perguntas frequentes.
+                </h2>
+                <div class="mesa l-coord" style="--x: 245; --y: 600; --w: 949; --h: 18"></div>
+                <div class="dealer l-coord" id="dealer" style="--x: 289; --y: 286.4; --w: 405.9; --h: 335">
+                  <span class="sprite sprite--cheio" data-sprite="dealer"> <i class="sprite__quadros"> </i> </span>
+                </div>
+                <article
+                  class="resposta l-coord"
+                  id="aberta"
+                  style="--x: 698; --y: 353; --w: 451; --h: 245; --cor: var(--amarelo)"
+                  aria-live="polite"
+                >
+                  <header class="resposta__topo">
+                    <span class="resposta__numero">1</span>
+                    <h3 class="resposta__pergunta titulo">É grátis mesmo? Vão tentar me fechar na call?</h3>
+                  </header>
+                  <p class="resposta__texto">
+                    É grátis. Você decide depois. Pressão comercial melhora a taxa de arrependimento. Esse KPI a gente
+                    dispensa.
+                  </p>
+                </article>
+                <div class="baralho l-coord" id="baralho" style="--x: 291; --y: 676; --w: 858; --h: 406">
+                  <button class="baralho__carta" data-i="0" style="--cor: var(--amarelo)" aria-expanded="true">
+                    <span class="baralho__numero">1</span>
+                    <b class="baralho__pergunta">É grátis mesmo? Vão tentar me fechar na call?</b>
+                    <em class="baralho__na-mesa">Na mesa</em>
+                  </button>
+                  <button class="baralho__carta" data-i="1" style="--cor: var(--rosa)" aria-expanded="false">
+                    <span class="baralho__numero">2</span> <b class="baralho__pergunta">Como funciona a contratação?</b>
+                    <em class="baralho__na-mesa">Na mesa</em>
+                  </button>
+                  <button class="baralho__carta" data-i="2" style="--cor: var(--azul)" aria-expanded="false">
+                    <span class="baralho__numero">3</span>
+                    <b class="baralho__pergunta">Como a Pavlov trabalha com meu time?</b>
+                    <em class="baralho__na-mesa">Na mesa</em>
+                  </button>
+                  <button class="baralho__carta" data-i="3" style="--cor: var(--lima)" aria-expanded="false">
+                    <span class="baralho__numero">4</span>
+                    <b class="baralho__pergunta">Ainda não achei product-market fit. Faz sentido?</b>
+                    <em class="baralho__na-mesa">Na mesa</em>
+                  </button>
+                  <button class="baralho__carta" data-i="4" style="--cor: var(--azul)" aria-expanded="false">
+                    <span class="baralho__numero">5</span> <b class="baralho__pergunta">Preciso ter muitos dados?</b>
+                    <em class="baralho__na-mesa">Na mesa</em>
+                  </button>
+                  <button class="baralho__carta" data-i="5" style="--cor: var(--lima)" aria-expanded="false">
+                    <span class="baralho__numero">6</span> <b class="baralho__pergunta">Vocês fazem testes A/B?</b>
+                    <em class="baralho__na-mesa">Na mesa</em>
+                  </button>
+                  <button class="baralho__carta" data-i="6" style="--cor: var(--amarelo)" aria-expanded="false">
+                    <span class="baralho__numero">7</span>
+                    <b class="baralho__pergunta">Vocês garantem aumento de receita?</b>
+                    <em class="baralho__na-mesa">Na mesa</em>
+                  </button>
+                  <button class="baralho__carta" data-i="7" style="--cor: var(--rosa)" aria-expanded="false">
+                    <span class="baralho__numero">8</span> <b class="baralho__pergunta">O que fica fora do escopo?</b>
+                    <em class="baralho__na-mesa">Na mesa</em>
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section class="l-secao rodape" id="rodape" data-tema="escuro" style="--alt: 900" aria-label="Rodapé">
+              <div class="l-secao__fundo"></div>
+              <div class="l-secao__corpo">
+                <span
+                  class="rodape__sino l-coord arte sprite"
+                  id="sino-grande"
+                  data-sprite="sino"
+                  style="--x: 770.8; --y: -4; --w: 328.3; --h: 386.6"
+                >
+                  <i class="sprite__quadros"> </i>
+                </span>
+                <button
+                  class="rodape__sino-alvo l-coord"
+                  id="sino-alvo"
+                  style="--x: 820; --y: 90; --w: 230; --h: 240"
+                  aria-label="Tocar o sino da Pavlov"
+                ></button>
+                <span
+                  class="rodape__cachorro l-coord arte sprite"
+                  id="cao-dorme"
+                  data-sprite="cao-dorme"
+                  style="--x: 302.3; --y: 41.1; --w: 415.8; --h: 309.6"
+                >
+                  <i class="sprite__quadros"> </i>
+                </span>
+                <p
+                  class="rodape__marca titulo-marca titulo-marca--creme l-coord"
+                  style="--x: 289; --y: 266.7; --w: 866"
+                >
+                  <span class="titulo-marca__linha titulo-marca__linha--1">Comportamento</span>
+                  <span class="titulo-marca__linha titulo-marca__linha--2"
+                    >Vira receita<i class="titulo-marca__ponto"> </i>
+                  </span>
+                </p>
+                <span class="rodape__logo l-coord" style="--x: 291; --y: 660; --w: 118; --h: 41">
+                  <svg class="logo" viewBox="95 15 125 35" fill="currentColor" aria-hidden="true">
+                    <use href="img/simbolos.svg#logo" />
+                  </svg>
+                </span>
+                <a class="rodape__cta btn btn--primario l-coord" href="#diagnostico" style="--x: 833.6; --y: 653.3"
+                  >Agendar diagnóstico gratuito
+                  <svg class="btn__seta" viewBox="0 0 14 14" aria-hidden="true">
+                    <use href="img/simbolos.svg#seta" /></svg
+                ></a>
+                <nav
+                  class="rodape__nav l-coord"
+                  style="--x: 292; --y: 772; --w: 857; --h: 76"
+                  aria-label="Casas do tabuleiro"
+                >
+                  <a class="rodape__link" href="#prioridade">Prioridades</a>
+                  <a class="rodape__link" href="#metodo">Método</a> <a class="rodape__link" href="#whats">Cases</a>
+                  <a class="rodape__link" href="#calculadora">Calculadora</a>
+                  <a class="rodape__link" href="#dias">90 dias</a>
+                  <a class="rodape__link" href="#inicio">Volte ao início</a>
+                </nav>
+              </div>
+            </section>
+            <div class="peao" id="peao" aria-hidden="true">
+              <i class="peao__sombra"> </i>
+              <div class="peao__corpo">
+                <svg class="peao__desenho" viewBox="0 0 64 92">
+                  <path
+                    d="M32 4c10 0 17.500 7.500 17.500 17 0 6-3 11-7.500 14h4c3 0 5 2 5 4.500S49 44 46 44h-1c1 14 5 22 11 30 2 2.500 4 5 4 8 0 6-12 8-28 8S4 88 4 82c0-3 2-5.500 4-8 6-8 10-16 11-30h-1c-3 0-5-2-5-4.500S15 35 18 35h4c-4.500-3-7.500-8-7.500-14C14.500 11.500 22 4 32 4Z"
+                    fill="currentColor"
+                  />
+                  <path
+                    d="M22.500 18c1-4 4-6.500 7.500-7M17 74c5-6 7-13 8-22"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-opacity=".5"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div class="painel-som" id="painel-som">
+      <button class="painel-som__botao" id="som" aria-pressed="false" aria-label="Som do sino">
+        <svg class="painel-som__icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 3a6 6 0 0 0-6 6v4l-2 4h16l-2-4V9a6 6 0 0 0-6-6ZM9.500 19.500a2.500 2.500 0 0 0 5 0"
+            fill="currentColor"
+          />
+          <path class="painel-som__risco" d="M4 3l17 18" stroke="#ff481f" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <div class="voo" id="voo" aria-hidden="true"></div>
+    <p class="u-so-leitor" id="aviso" role="status"></p>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+      <div class="modal__fundo" data-fecha></div>
+      <article class="modal__carta" id="modal-carta" tabindex="-1">
+        <header class="modal__topo">
+          <h2 class="modal__titulo titulo" id="modal-titulo"></h2>
+          <button class="modal__fechar" data-fecha aria-label="Fechar">×</button>
+        </header>
+        <div class="modal__corpo" id="modal-corpo"></div>
+      </article>
+    </div>
+  </body>
+</html>
