@@ -43,6 +43,12 @@ canvas {
   display: block;
 }
 
+/* As medidas no HTML só reservam o espaço; o tamanho vem do CSS */
+img {
+  width: auto;
+  height: auto;
+}
+
 button,
 input,
 select,
