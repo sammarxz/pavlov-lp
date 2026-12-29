@@ -113,8 +113,8 @@ Com a opção de reduzir movimento do sistema ligada, as cenas aparecem prontas,
 - **Formulário de diagnóstico:** só simula o envio. Falta ligar ao calendário ou ao CRM em `js/componentes/formulario.js`.
 - **Material que falta:** vídeos dos founders, telas do Whats Agenda e foto do Richard.
 - **Prazo:** a página diz "90 dias", como na copy original. Confirmar se não são 30.
-- **Logo:** confirmar se a versão com o sino é a oficial.
-- **Compartilhamento:** título e descrição são provisórios. Faltam o ícone da aba e a imagem de prévia.
+- **Logo:** confirmar se a versão com o sino é a oficial. O ícone da aba e a imagem de prévia usam o mesmo sino.
+- **Compartilhamento:** título e descrição são provisórios. Com um domínio próprio, trocar o endereço em `og:url` e `og:image`, no `index.html`.
 
 ## Créditos e licenças
 
